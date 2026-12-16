@@ -1086,8 +1086,13 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* === MOBILE RPG VERTICAL QUEST TRAIL + FULLSCREEN INTERACTIVE MAP === */
+    /* === PC / TV ONLY MAP (HIDDEN ON MOBILE PHONES <= 767px) === */
     @media (max-width: 767px) {
+      [data-nav-section="map"],
+      #btn-hero-open-map,
+      #tab-map,
+      .map-mobile-banner,
+      .rpg-quest-trail,
       .map-desktop-toolbar { display: none !important; }
       .map-stage-modal-wrap:not(.is-fs-open) { display: none !important; }
       body.is-fs-map-open #main-header,
@@ -2748,8 +2753,17 @@
       let lastScrollChangeAt = 0;
       let lastScrollY = window.scrollY;
 
+      function isPhoneViewport() {
+        return window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      }
+
+      function getActiveTabOrder() {
+        return isPhoneViewport() ? TAB_ORDER.filter(t => t !== 'map') : TAB_ORDER;
+      }
+
       function switchTab(tabName, { updateHash = true, direction = 'down' } = {}) {
-        const target = TAB_ORDER.includes(tabName) ? tabName : 'home';
+        let target = TAB_ORDER.includes(tabName) ? tabName : 'home';
+        if (target === 'map' && isPhoneViewport()) target = 'episodes';
         currentTab = target;
         document.querySelectorAll('[data-tab-panel]').forEach(el => {
           const active = el.dataset.tabPanel === target;
@@ -2824,19 +2838,26 @@
         wheelResetTimer = setTimeout(() => { wheelDelta = 0; }, 280);
 
         const threshold = 55;
-        const idx = TAB_ORDER.indexOf(currentTab);
+        const activeTabs = getActiveTabOrder();
+        const idx = activeTabs.indexOf(currentTab);
         if (idx < 0) return;
 
-        if (wheelDelta >= threshold && idx < TAB_ORDER.length - 1) {
+        if (wheelDelta >= threshold && idx < activeTabs.length - 1) {
           wheelDelta = 0;
           wheelLockUntil = now + 680;
-          switchTab(TAB_ORDER[idx + 1], { updateHash: true, direction: 'down' });
+          switchTab(activeTabs[idx + 1], { updateHash: true, direction: 'down' });
         } else if (wheelDelta <= -threshold && idx > 0) {
           wheelDelta = 0;
           wheelLockUntil = now + 680;
-          switchTab(TAB_ORDER[idx - 1], { updateHash: true, direction: 'up' });
+          switchTab(activeTabs[idx - 1], { updateHash: true, direction: 'up' });
         }
       }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (currentTab === 'map' && isPhoneViewport()) {
+          switchTab('episodes', { updateHash: true });
+        }
+      });
 
       window.addEventListener('hashchange', () => {
         const hash = (window.location.hash || '').slice(1);
