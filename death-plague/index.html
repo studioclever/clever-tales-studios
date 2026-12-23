@@ -936,6 +936,15 @@
       background: #0284c7;
       border-color: #e0f2fe;
     }
+    .dp-map-pin-bastion {
+      border-color: #f87171;
+      background: radial-gradient(circle at 32% 28%, rgba(127, 29, 29, 0.96) 0%, rgba(30, 8, 10, 0.96) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 18px rgba(239, 68, 68, 0.65);
+    }
+    .dp-map-pin-bastion .dp-map-pin-num {
+      background: #dc2626;
+      border-color: #fee2e2;
+    }
     .dp-map-pin:hover,
     .dp-map-pin:focus-visible {
       transform: translate(-50%, -50%) scale(1.18);
@@ -955,6 +964,9 @@
     .dp-map-pin.dp-map-pin-premiere.is-active {
       box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.38), 0 0 30px rgba(251, 191, 36, 0.92);
     }
+    .dp-map-pin.dp-map-pin-bastion.is-active {
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.38), 0 0 30px rgba(239, 68, 68, 0.92);
+    }
     .dp-map-pin.is-active::before {
       content: "";
       position: absolute;
@@ -967,6 +979,7 @@
     }
     .dp-map-pin-north.is-active::before { color: #7dd3fc; }
     .dp-map-pin-premiere.is-active::before { color: #fbbf24; }
+    .dp-map-pin-bastion.is-active::before { color: #f87171; }
     @keyframes mapBeacon {
       0%   { transform: scale(0.88); opacity: 0.9; }
       100% { transform: scale(1.52); opacity: 0; }
@@ -1032,6 +1045,10 @@
     .dp-map-overlay-card.is-premiere {
       border-color: rgba(251, 191, 36, 0.78);
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92), 0 0 26px rgba(251, 191, 36, 0.22);
+    }
+    .dp-map-overlay-card.is-bastion {
+      border-color: rgba(248, 113, 113, 0.78);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92), 0 0 28px rgba(239, 68, 68, 0.28);
     }
     .dp-map-threat-card {
       position: absolute;
@@ -1665,7 +1682,7 @@
         <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
           <span data-i18n="season_tab_2">SEASON 2</span>
-          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="season_coming_soon">IN PRODUCTION</span>
+          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">12</span>
         </button>
       </div>
 
@@ -1711,7 +1728,7 @@
         </div>
       </div>
 
-      <!-- Map Season Sub-Navigation Bar: Season 1 (12) › Season 2 (In Production) -->
+      <!-- Map Season Sub-Navigation Bar: Season 1 (12) › Season 2 (12) -->
       <div id="death-map-subtabs" role="tablist" aria-label="Plague Journey Map Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-map-season="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="dp-cross">✝</span>
@@ -1722,7 +1739,7 @@
         <button type="button" role="tab" aria-selected="false" data-map-season="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
           <span data-i18n="season_tab_2">SEASON 2</span>
-          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="season_coming_soon">IN PRODUCTION</span>
+          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">12</span>
         </button>
       </div>
 
@@ -1785,35 +1802,31 @@
         <div id="dp-mobile-rpg-trail" class="rpg-quest-trail"></div>
       </div>
 
-      <!-- MAP SUB-PANEL 2: SEASON 2 MAP (IN PRODUCTION) -->
+      <!-- MAP SUB-PANEL 2: SEASON 2 INTERACTIVE JOURNEY MAP (CHAPTERS 13–24 • 3 ARCS) -->
       <div id="dp-map-panel-season2" class="hidden space-y-5">
-        <div class="hud-panel relative rounded-xl overflow-hidden border border-amber-500/35">
-          <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-tr" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
-          <div class="relative flex items-center justify-center p-6 sm:p-10 text-center overflow-hidden" style="min-height: 400px;">
-            <img src="./assets/episodes/s2_ep01_death_plague.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center" style="opacity: 0.28;" />
-            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(6, 12, 14, 0.96), rgba(7, 15, 17, 0.80), rgba(6, 12, 14, 0.92));" aria-hidden="true"></div>
-            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
-              <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-200">
-                <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
-                <span data-i18n="map_s2_badge">🗺️ SEASON 2 • CARTOGRAPHY IN PRODUCTION</span>
-              </span>
-              <h3 data-i18n="map_s2_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">PLAGUE JOURNEY MAP — SEASON 2</h3>
-              <p data-i18n="map_s2_desc" class="font-chronicle text-base sm:text-lg text-[#dfe9e2] leading-relaxed">
-                The interactive Season 2 route map is being charted as new chapters enter production — tracking Friedrich, Rufus, Mara &amp; Snow beyond the frozen lake.
-              </p>
-              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button type="button" id="btn-map-s2-open-episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
-                  <span data-i18n="map_s2_btn_chapters">VIEW SEASON 2 CHAPTERS →</span>
-                </button>
-                <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-amber-400/45 font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
-                  <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
-                </a>
-              </div>
+        <div class="hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
+          <div class="hidden md:flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="map_s2_leg_arc1" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 13–16 • ARC I: THE LIGHTHOUSE &amp; FROZEN COAST</span>
+              <span data-i18n="map_s2_leg_arc2" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">⚔️ 17–20 • ARC II: THE ORDER OF 1346</span>
+              <span data-i18n="map_s2_leg_arc3" class="inline-flex items-center gap-1.5 rounded border border-red-400/50 bg-red-950/60 px-2.5 py-0.5 text-red-200">🔥 21–24 • ARC III: THE IRON BASTION</span>
+            </div>
+            <span class="hidden md:inline text-[var(--t-brass)]/80 tracking-widest uppercase">✝ SEASON 2 • CH. 13–24 ✝</span>
+          </div>
+
+          <div class="map-fs-scroller">
+            <div id="plague-map-s2-stage" class="dp-map-stage">
+              <img src="./assets/dp_plague_map_s2.webp" alt="Interactive Season 2 Plague Journey Map — Frozen Coast, Order of 1346 & Iron Bastion" class="dp-map-img" loading="lazy" decoding="async" />
+              <div class="dp-map-vignette" aria-hidden="true"></div>
+              <svg id="plague-map-s2-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="plague-map-s2-pins" class="absolute inset-0 z-10"></div>
+              <!-- Pinned Episode HUD Card + Threat Card inside Open Top-Left Ocean Quadrant -->
+              <div id="plague-map-s2-overlay-card" class="hidden md:block"></div>
             </div>
           </div>
+
+          <!-- Quick Episode Icon Strip (Desktop — Chapters 13 to 24) -->
+          <div id="plague-map-s2-strip" class="hidden md:flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
         </div>
       </div>
     </section>
@@ -2273,68 +2286,326 @@
       const SEASON2_EPISODES = [
         {
           num: 1,
-          roman: 'I',
-          duration: 'TBA',
-          arc: 'north',
-          stage: 'production',
-          progress: 25,
+          chapterNum: 13,
+          roman: 'XIII',
+          duration: '~18 MIN',
+          arc: 'coast',
+          progress: 30,
           releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
           shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
           youtubeId: '',
           thumb: './assets/episodes/s2_ep01_death_plague.webp',
+          tagline: {
+            en: 'THE CURE WAS NEVER TESTED.',
+            pt: 'A CURA NUNCA FOI TESTADA.',
+            es: 'LA CURA NUNCA FUE PROBADA.'
+          },
           title: {
-            en: 'Chapter One: Convergence on the Ice',
-            pt: 'Capítulo I: Convergência no Gelo',
-            es: 'Capítulo I: Convergencia en el Hielo'
+            en: 'Chapter 13: The Lighthouse Cellar',
+            pt: 'Capítulo 13: The Lighthouse Cellar (O Porão do Farol)',
+            es: 'Capítulo 13: The Lighthouse Cellar (El Sótano del Faro)'
           },
           synopsis: {
-            en: 'Friedrich & Rufus • Mara & Snow • Lighthouse Shore — Season 2 Premiere. After the frozen lake cliffhanger, the two survivors and their hounds finally cross paths.',
-            pt: 'Friedrich e Rufus • Mara e Snow • Costa do Farol — Estreia da Temporada 2. Após o final no lago congelado, os dois sobreviventes e seus cães finalmente se encontram.',
-            es: 'Friedrich y Rufus • Mara y Snow • Costa del Faro — Estreno Temporada 2. Tras el final sobre el lago helado, ambos supervivientes y sus perros finalmente se cruzan.'
+            en: 'Lighthouse Cellar • Fast Mutant • First Convergence — Direct sequel to Ep. 10 & 12. Friedrich faces a hyper-fast cellar predator before Mara arrives in the blizzard — forcing the first human test of the blue cure.',
+            pt: 'Porão do Farol • Mutante Rápido • Convergência — Continuação direta dos Eps. 10 e 12. Friedrich enfrenta um predador ultrarrápido até Mara chegar na nevasca — forçando o primeiro teste da cura azul em um humano.',
+            es: 'Sótano del Faro • Mutante Veloz • Convergencia — Continuación directa de los Eps. 10 y 12. Friedrich enfrenta a un depredador veloz hasta que Mara llega en la tormenta — forzando la primera prueba de la cura azul.'
           }
         },
         {
           num: 2,
-          roman: 'II',
-          duration: 'TBA',
-          arc: 'outbreak',
-          stage: 'development',
-          progress: 15,
+          chapterNum: 14,
+          roman: 'XIV',
+          duration: '~17 MIN',
+          arc: 'coast',
+          progress: 25,
           releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
           shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
           youtubeId: '',
           thumb: './assets/episodes/s2_ep02_death_plague.webp',
+          tagline: {
+            en: 'SHE CAME BACK DIFFERENT.',
+            pt: 'ELA VOLTOU DIFERENTE.',
+            es: 'ELLA VOLVIÓ DIFERENTE.'
+          },
           title: {
-            en: 'Chapter Two: The Plague Citadel',
-            pt: 'Capítulo II: A Cidadela da Praga',
-            es: 'Capítulo II: La Ciudadela de la Peste'
+            en: 'Chapter 14: The Awakening',
+            pt: 'Capítulo 14: The Awakening (O Despertar)',
+            es: 'Capítulo 14: The Awakening (El Despertar)'
           },
           synopsis: {
-            en: 'Obsidian Fortress • Emerald Mist • Uneasy Alliance — Season 2 continues as Friedrich and Mara march toward the mountain stronghold where the new mutation was born.',
-            pt: 'Fortaleza Obsidiana • Névoa Esmeralda • Aliança — A Temporada 2 avança com Friedrich e Mara marchando rumo à fortaleza onde a nova mutação nasceu.',
-            es: 'Fortaleza Obsidiana • Niebla Esmeralda • Alianza — La Temporada 2 continúa mientras Friedrich y Mara marchan hacia la fortaleza donde nació la nueva mutación.'
+            en: 'Cliff Siege • Impossible Healing • Black Sails — Mara awakens from the brink of death with wounds closing too fast, standing barefoot on ice without shivering as infected climb the lighthouse stairs.',
+            pt: 'Cerco no Penhasco • Cura Rápida • Velas Negras — Mara desperta com o ferimento fechando rápido demais e anda no gelo sem tremer enquanto infectados sobem a escadaria do farol.',
+            es: 'Asedio en el Acantilado • Curación Imposible • Velas Negras — Mara despierta con heridas cerrándose demasiado rápido y camina sobre el hielo sin temblar mientras los infectados suben las escaleras.'
           }
         },
         {
           num: 3,
-          roman: 'III',
-          duration: 'TBA',
-          arc: 'outbreak',
-          stage: 'development',
-          progress: 10,
+          chapterNum: 15,
+          roman: 'XV',
+          duration: '~18 MIN',
+          arc: 'coast',
+          progress: 22,
           releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
           shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
           youtubeId: '',
           thumb: './assets/episodes/s2_ep03_death_plague.webp',
+          tagline: {
+            en: 'THE COLD DOES NOT KILL THEM.',
+            pt: 'O FRIO NÃO OS MATA.',
+            es: 'EL FRÍO NO LOS MATA.'
+          },
           title: {
-            en: 'Chapter Three: The Shattered Abbey',
-            pt: 'Capítulo III: A Abadia em Ruínas',
-            es: 'Capítulo III: La Abadía en Ruinas'
+            en: 'Chapter 15: The Frozen Causeway',
+            pt: 'Capítulo 15: The Frozen Causeway (A Passarela Gelada)',
+            es: 'Capítulo 15: The Frozen Causeway (La Calzada Helada)'
           },
           synopsis: {
-            en: 'Flooded Ruins • Colossal Horror • The Cure — Beneath collapsed cathedral arches, an ancient plague abomination awakens to claim the last vial of hope.',
-            pt: 'Ruínas Inundadas • Horror Colossal • A Cura — Sob os arcos destruídos da catedral, uma abominação ancestral da praga desperta para tomar o último frasco de esperança.',
-            es: 'Ruinas Inundadas • Horror Colosal • La Cura — Bajo los arcos caídos de la catedral, una abominación ancestral despierta para reclamar el último frasco de esperanza.'
+            en: 'Harbor Village • Ice Hibernation • Whale-Oil Fire — Crossing the half-submerged stone causeway, the quartet wakes pale infected hibernating beneath the ice crust before spotting a colossal black ship in the bay.',
+            pt: 'Vila Portuária • Hibernação no Gelo • Fogo no Cais — Ao cruzar a passarela de pedra, o quarteto desperta infectados hibernando sob o gelo e avista um navio negro colossal na baía.',
+            es: 'Aldea Portuaria • Hibernación en Hielo • Fuego — Al cruzar la calzada de piedra, el cuarteto despierta infectados bajo el hielo y divisa un barco negro colosal atrapado en la bahía.'
+          }
+        },
+        {
+          num: 4,
+          chapterNum: 16,
+          roman: 'XVI',
+          duration: '~19 MIN',
+          arc: 'coast',
+          progress: 20,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep04_death_plague.webp',
+          tagline: {
+            en: 'THEY REMEMBER WHAT SHE IS.',
+            pt: 'ELES LEMBRAM DO QUE ELA É.',
+            es: 'ELLOS RECUERDAN LO QUE ELLA ES.'
+          },
+          title: {
+            en: 'Chapter 16: Whispers in the Ice',
+            pt: 'Capítulo 16: Whispers in the Ice (Sussurros no Gelo)',
+            es: 'Capítulo 16: Whispers in the Ice (Susurros en el Hielo)'
+          },
+          synopsis: {
+            en: 'Black Ship Hold • 1346 Banner • Armored Riders — Inside the armored alchemical transport, a pale infected eerily hesitates inches from Mara’s scarred wrist — while organized human torches gather on the ridge.',
+            pt: 'Navio Negro • Estandarte 1346 • Cavaleiros — No porão alquímico cheio de gaiolas, um infectado hesita diante do pulso de Mara — enquanto tochas humanas organizadas cercam a colina.',
+            es: 'Barco Negro • Estandarte 1346 • Jinetes — Dentro del transporte alquímico, un infectado duda frente a la muñeca de Mara — mientras antorchas humanas organizadas avanzan por la colina.'
+          }
+        },
+        {
+          num: 5,
+          chapterNum: 17,
+          roman: 'XVII',
+          duration: '~18 MIN',
+          arc: 'order',
+          progress: 18,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep05_death_plague.webp',
+          tagline: {
+            en: 'MONSTERS WERE NOT THE ONLY ONES HUNTING.',
+            pt: 'MONSTROS NÃO ERAM OS ÚNICOS CAÇANDO.',
+            es: 'LOS MONSTRUOS NO ERAN LOS ÚNICOS CAZANDO.'
+          },
+          title: {
+            en: 'Chapter 17: The Order of 1346',
+            pt: 'Capítulo 17: The Order of 1346 (A Ordem de 1346)',
+            es: 'Capítulo 17: The Order of 1346 (La Orden de 1346)'
+          },
+          synopsis: {
+            en: 'Iron-Masked Knights • Pine Gorge • Unclotted Blood — Hunted by crossbows and armored war hounds, Friedrich blows a gorge bridge to escape — leaving behind a single arrow stained with Mara’s anomalous blood.',
+            pt: 'Máscaras de Ferro • Desfiladeiro • Sangue Anômalo — Caçados por bestas e cães blindados, Friedrich explode a ponte para escapar — mas o comandante encontra uma flecha com o sangue incomum de Mara.',
+            es: 'Máscaras de Hierro • Desfiladero • Sangre Anómala — Cazados con ballestas y perros blindados, Friedrich vuela el puente — dejando atrás una flecha con la sangre anómala de Mara.'
+          }
+        },
+        {
+          num: 6,
+          chapterNum: 18,
+          roman: 'XVIII',
+          duration: '~19 MIN',
+          arc: 'order',
+          progress: 16,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep06_death_plague.webp',
+          tagline: {
+            en: 'NO HUMAN COULD SURVIVE THAT BLOW.',
+            pt: 'NENHUM HUMANO SOBREVIVERIA A ISSO.',
+            es: 'NINGÚN HUMANO SOBREVIVIRÍA A ESE GOLPE.'
+          },
+          title: {
+            en: 'Chapter 18: The Broken Monastery',
+            pt: 'Capítulo 18: The Broken Monastery (O Mosteiro em Ruínas)',
+            es: 'Capítulo 18: The Broken Monastery (El Monasterio Roto)'
+          },
+          synopsis: {
+            en: 'Burning Ruins • Three-Way Chaos • Bent Iron Gate — Trapped between the Order’s fire and awakened catacomb infected, Mara lifts an impossible iron portcullis bare-handed to save Friedrich as he watches in shock.',
+            pt: 'Ruínas em Chamas • Caos Triplo • Grade de Ferro — Cercados pela Ordem e por infectados, Mara ergue uma grade maciça de ferro com as próprias mãos para salvar Friedrich diante de seus olhos.',
+            es: 'Ruinas en Llamas • Caos Triple • Reja de Hierro — Atrapados entre la Orden y los infectados, Mara levanta una pesada reja de hierro con sus manos para salvar a Friedrich ante su mirada atónita.'
+          }
+        },
+        {
+          num: 7,
+          chapterNum: 19,
+          roman: 'XIX',
+          duration: '~18 MIN',
+          arc: 'order',
+          progress: 15,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep07_death_plague.webp',
+          tagline: {
+            en: 'THE PLAGUE WAS NEVER MEANT TO KILL.',
+            pt: 'A PRAGA NUNCA FOI FEITA PARA MATAR.',
+            es: 'LA PESTE NUNCA FUE CREADA PARA MATAR.'
+          },
+          title: {
+            en: 'Chapter 19: Year Zero',
+            pt: 'Capítulo 19: Year Zero (Ano Zero)',
+            es: 'Capítulo 19: Year Zero (Año Cero)'
+          },
+          synopsis: {
+            en: 'Secret Archive • 1346–1361 Scrolls • Sapphire Stabilizer — Inside the sealed vault, ancient anatomical diagrams reveal what the Order sought since 1346 — and Friedrich realizes in silence what his blue cure completed.',
+            pt: 'Arquivo Secreto • Pergaminhos 1346–1361 • Flor Safira — Na câmara subterrânea, diagramas antigos revelam a fórmula perdida da Ordem — e Friedrich conecta em silêncio o que a cura azul despertou em Mara.',
+            es: 'Archivo Secreto • Pergaminos 1346–1361 • Flor Zafiro — En la bóveda sellada, antiguos diagramas revelan el secreto de 1346 — y Friedrich comprende en silencio qué completó su cura azul.'
+          }
+        },
+        {
+          num: 8,
+          chapterNum: 20,
+          roman: 'XX',
+          duration: '~21 MIN',
+          arc: 'order',
+          progress: 14,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep08_death_plague.webp',
+          tagline: {
+            en: 'TO SAVE HER, HE HAD TO FALL.',
+            pt: 'PARA SALVÁ-LA, ELE TEVE QUE CAIR.',
+            es: 'PARA SALVARLA, ÉL TUVO QUE CAER.'
+          },
+          title: {
+            en: 'Chapter 20: Blood on the Glacier',
+            pt: 'Capítulo 20: Blood on the Glacier (Sangue na Geleira)',
+            es: 'Capítulo 20: Blood on the Glacier (Sangre en el Glaciar)'
+          },
+          synopsis: {
+            en: 'White Glacier • Chained Giant • Friedrich Captured — Cornered by the Chief Alchemist and a colossal chained frost horror, the glacier cracks wide open — Friedrich holds the line and is dragged away in chains.',
+            pt: 'Geleira Branca • Gigante Acorrentado • Captura — Cercados pelo Alquimista-Chefe e um gigante acorrentado, a geleira se parte ao meio — Friedrich segura a passagem e é levado preso para a fortaleza.',
+            es: 'Glaciar Blanco • Gigante Encadenado • Captura — Acorralados por el Alquimista Jefe y un horror glacial, el hielo se quiebra — Friedrich resiste solo y es capturado por la Orden.'
+          }
+        },
+        {
+          num: 9,
+          chapterNum: 21,
+          roman: 'XXI',
+          duration: '~17 MIN',
+          arc: 'bastion',
+          progress: 12,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep09_death_plague.webp',
+          tagline: {
+            en: 'NO ARMY CAN STOP WHAT SHE BECAME.',
+            pt: 'NENHUM EXÉRCITO DETÉM O QUE ELA SE TORNOU.',
+            es: 'NINGÚN EJÉRCITO DETIENE EN LO QUE SE CONVIRTIÓ.'
+          },
+          title: {
+            en: 'Chapter 21: The Lone Hunt',
+            pt: 'Capítulo 21: The Lone Hunt (A Caçada Solitária)',
+            es: 'Capítulo 21: The Lone Hunt (La Caza Solitaria)'
+          },
+          synopsis: {
+            en: 'Relentless Tracker • Young Wolf Snow • Iron Chimneys — Leading Rufus and a now-agile young wolf Snow through lethal cold, Mara dismantles an Order outpost alone and beholds the smoking Iron Bastion.',
+            pt: 'Caçada Implacável • Lobo Jovem Snow • Chaminés — Guiando Rufus e Snow (agora um jovem lobo ágil) no frio extremo, Mara destrói um posto da Ordem sozinha e avista o Bastião de Ferro.',
+            es: 'Caza Implacable • Lobo Joven Snow • Chimeneas — Guiando a Rufus y a un joven lobo Snow en el hielo extremo, Mara arrasa un puesto de la Orden y divisa el Bastión de Hierro.'
+          }
+        },
+        {
+          num: 10,
+          chapterNum: 22,
+          roman: 'XXII',
+          duration: '~19 MIN',
+          arc: 'bastion',
+          progress: 10,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep10_death_plague.webp',
+          tagline: {
+            en: 'BEHIND THESE WALLS, DEATH IS MANUFACTURED.',
+            pt: 'ATRÁS DESTAS MURALHAS, A MORTE É FABRICADA.',
+            es: 'TRAS ESTOS MUROS, LA MUERTE ES FABRICADA.'
+          },
+          title: {
+            en: 'Chapter 22: The Iron Bastion',
+            pt: 'Capítulo 22: The Iron Bastion (O Bastião de Ferro)',
+            es: 'Capítulo 22: The Iron Bastion (El Bastión de Hierro)'
+          },
+          synopsis: {
+            en: 'Chained Doctor • Disposal Tunnels • Shattered Grate — Unmasked inside the gothic iron lab, Friedrich faces execution — until Mara, Rufus, and Snow infiltrate the frozen tunnels and blow the lower grate apart.',
+            pt: 'Médico Acorrentado • Túneis de Descarte • Invasão — Sem máscara no laboratório gótico, Friedrich encara a execução — até Mara, Rufus e Snow invadirem pelos túneis e estourarem a grade.',
+            es: 'Médico Encadenado • Túneles • Irrupción — Sin máscara en el laboratorio gótico, Friedrich afronta su ejecución — hasta que Mara, Rufus y Snow irrumpen reventando la reja inferior.'
+          }
+        },
+        {
+          num: 11,
+          chapterNum: 23,
+          roman: 'XXIII',
+          duration: '~20 MIN',
+          arc: 'bastion',
+          progress: 10,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep11_death_plague.webp',
+          tagline: {
+            en: 'A HUNDRED YEARS OF FAILURE. ONE SUCCESS.',
+            pt: 'CEM ANOS DE FALHAS. UM ÚNICO SUCESSO.',
+            es: 'CIEN AÑOS DE FRACASOS. UN SOLO ÉXITO.'
+          },
+          title: {
+            en: 'Chapter 23: The Perfect Vessel',
+            pt: 'Capítulo 23: The Perfect Vessel (O Vaso Perfeito)',
+            es: 'Capítulo 23: The Perfect Vessel (El Recipiente Perfecto)'
+          },
+          synopsis: {
+            en: 'Pure Plague Vapor • Unharmed • First Experiment — When pure plague gas floods the lab, Mara walks straight through unmasked and untouched — prompting the Alchemist to unleash the armored 1346 Original.',
+            pt: 'Vapor da Praga Pura • Ilesa • Primeiro Experimento — Quando o gás puro inunda o laboratório, Mara atravessa a nuvem sem máscara e ilesa — fazendo o Alquimista soltar a abominação blindada de 1346.',
+            es: 'Vapor de Peste Pura • Ilesa • Primer Experimento — Cuando el gas letal inunda la sala, Mara lo atraviesa sin máscara — llevando al Alquimista a liberar al Original acorazado de 1346.'
+          }
+        },
+        {
+          num: 12,
+          chapterNum: 24,
+          roman: 'XXIV',
+          duration: '~22 MIN',
+          arc: 'bastion',
+          progress: 10,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep12_death_plague.webp',
+          tagline: {
+            en: 'THE BEGINNING OF THE END.',
+            pt: 'O COMEÇO DO FIM.',
+            es: 'EL COMIENZO DEL FIN.'
+          },
+          title: {
+            en: 'Chapter 24: Dawn of Bones (Season 2 Finale)',
+            pt: 'Capítulo 24: Dawn of Bones — Final da Temporada 2',
+            es: 'Capítulo 24: Dawn of Bones — Final de Temporada 2'
+          },
+          synopsis: {
+            en: 'Collapsing Bastion • Wolf Pack • Three Laboratories — Under fire and blizzard, all four heroes bring down the 1346 Original and the fortress — uncovering a map to the Imperial Citadel in the South… and a single surviving vial of Mara’s blood.',
+            pt: 'Colapso do Bastião • Alcateia • Três Laboratórios — Sob fogo e neve, o quarteto derruba o Original de 1346 e destrói o Bastião — revelando a Cidadela Imperial ao Sul… e um frasco intacto nas cinzas.',
+            es: 'Colapso del Bastión • Manada • Tres Laboratorios — Bajo fuego y nieve, los cuatro abaten al Original de 1346 y destruyen la fortaleza — revelando la Ciudadela Imperial al Sur… y un vial intacto en las cenizas.'
           }
         }
       ];
@@ -2578,10 +2849,9 @@
           map_mob_sub: 'Follow the RPG quest trail below or open the full map in fullscreen.',
           map_open_fs: '⛶ FULL MAP',
           map_swipe_hint: '← SWIPE MAP TO EXPLORE • TAP ANY PIN →',
-          map_s2_badge: '🗺️ SEASON 2 • CARTOGRAPHY IN PRODUCTION',
-          map_s2_title: 'PLAGUE JOURNEY MAP — SEASON 2',
-          map_s2_desc: 'The interactive Season 2 route map is being charted as new chapters enter production — tracking Friedrich, Rufus, Mara & Snow beyond the frozen lake.',
-          map_s2_btn_chapters: 'VIEW SEASON 2 CHAPTERS →',
+          map_s2_leg_arc1: '❄️ 13–16 • ARC I: THE LIGHTHOUSE & FROZEN COAST',
+          map_s2_leg_arc2: '⚔️ 17–20 • ARC II: THE ORDER OF 1346',
+          map_s2_leg_arc3: '🔥 21–24 • ARC III: THE IRON BASTION',
           s1_banner_status: 'EP. 01–08 LIVE NOW (DEC 11–22) • EP. 09–12 SCHEDULED (DEC 25 – FEB 2)',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • DEC 11, 2026 – FEB 2, 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'IN PRODUCTION • NEW CHAPTERS IN PROGRESS',
@@ -2685,10 +2955,9 @@
           map_mob_sub: 'Siga a trilha RPG abaixo ou abra o mapa completo em tela cheia.',
           map_open_fs: '⛶ ABRIR MAPA',
           map_swipe_hint: '← ARRASTE O MAPA • TOQUE EM QUALQUER PINO →',
-          map_s2_badge: '🗺️ TEMPORADA 2 • CARTOGRAFIA EM PRODUÇÃO',
-          map_s2_title: 'MAPA DA JORNADA — TEMPORADA 2',
-          map_s2_desc: 'O mapa interativo da Temporada 2 está sendo traçado conforme os novos capítulos entram em produção — acompanhando Friedrich, Rufus, Mara e Snow além do lago congelado.',
-          map_s2_btn_chapters: 'VER CAPÍTULOS DA TEMPORADA 2 →',
+          map_s2_leg_arc1: '❄️ 13–16 • ARCO I: O FAROL E A COSTA GELADA',
+          map_s2_leg_arc2: '⚔️ 17–20 • ARCO II: A ORDEM DE 1346',
+          map_s2_leg_arc3: '🔥 21–24 • ARCO III: O BASTIÃO DE FERRO',
           s1_banner_status: 'EP. 01–08 NO AR (11–22 DEZ) • EP. 09–12 PROGRAMADOS (25 DEZ – 2 FEV)',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • 11 DEZ 2026 – 2 FEV 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'EM PRODUÇÃO • NOVOS CAPÍTULOS A CAMINHO',
@@ -2792,10 +3061,9 @@
           map_mob_sub: 'Sigue la ruta RPG abajo o abre el mapa completo en pantalla completa.',
           map_open_fs: '⛶ ABRIR MAPA',
           map_swipe_hint: '← DESLIZA EL MAPA • TOCA CUALQUIER PIN →',
-          map_s2_badge: '🗺️ TEMPORADA 2 • CARTOGRAFÍA EN PRODUCCIÓN',
-          map_s2_title: 'MAPA DEL VIAJE — TEMPORADA 2',
-          map_s2_desc: 'El mapa interactivo de la Temporada 2 se está trazando a medida que se producen los nuevos capítulos — siguiendo a Friedrich, Rufus, Mara y Snow más allá del lago helado.',
-          map_s2_btn_chapters: 'VER CAPÍTULOS TEMPORADA 2 →',
+          map_s2_leg_arc1: '❄️ 13–16 • ARCO I: EL FARO Y LA COSTA HELADA',
+          map_s2_leg_arc2: '⚔️ 17–20 • ARCO II: LA ORDEN DE 1346',
+          map_s2_leg_arc3: '🔥 21–24 • ARCO III: EL BASTIÓN DE HIERRO',
           s1_banner_status: 'EP. 01–08 EN VIVO (11–22 DIC) • EP. 09–12 PROGRAMADOS (25 DIC – 2 FEB)',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • 11 DIC 2026 – 2 FEB 2027 • FRIEDRICH (I–X) Y MARA (XI–XII)',
           s2_badge: 'EN PRODUCCIÓN • NUEVOS CAPÍTULOS EN CAMINO',
@@ -2995,31 +3263,22 @@
       });
 
       function switchMapSeasonSubtab(s) {
-        if (s !== 'season1' && typeof stopMapTour === 'function') stopMapTour();
+        if (typeof stopMapTour === 'function') stopMapTour();
+        activeMapSeason = s === 'season2' ? 'season2' : 'season1';
         document.querySelectorAll('#death-map-subtabs [data-map-season]').forEach(b => {
-          const active = b.dataset.mapSeason === s;
+          const active = b.dataset.mapSeason === activeMapSeason;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
         const p1 = document.getElementById('dp-map-panel-season1');
         const p2 = document.getElementById('dp-map-panel-season2');
-        const tb = document.getElementById('dp-map-s1-toolbar');
-        if (p1) p1.classList.toggle('hidden', s !== 'season1');
-        if (p2) p2.classList.toggle('hidden', s !== 'season2');
-        if (tb) tb.classList.toggle('hidden', s !== 'season1');
+        if (p1) p1.classList.toggle('hidden', activeMapSeason !== 'season1');
+        if (p2) p2.classList.toggle('hidden', activeMapSeason !== 'season2');
       }
 
       document.querySelectorAll('#death-map-subtabs [data-map-season]').forEach(btn => {
         btn.addEventListener('click', () => switchMapSeasonSubtab(btn.dataset.mapSeason));
       });
-
-      const btnMapS2Chapters = document.getElementById('btn-map-s2-open-episodes');
-      if (btnMapS2Chapters) {
-        btnMapS2Chapters.addEventListener('click', () => {
-          switchTab('episodes');
-          switchSeasonSubtab('season2');
-        });
-      }
 
       const btnHeroOpenMap = document.getElementById('btn-hero-open-map');
       if (btnHeroOpenMap) {
@@ -3157,7 +3416,7 @@
               <div class="font-gothic text-xs font-black text-[#fff4e0] leading-tight">${loc(threatChar.name)}</div>
               <p class="text-[10px] text-red-200/85 leading-snug">${loc(threatMeta.danger)}</p>
               ${subThreatChar ? `
-                <button type="button" data-map-char-id="${subThreatChar.id}" class="mt-1 w-full flex items-center gap-1.5 rounded border border-red-400/35 bg-red-950/55 px-1.5 py-1 hover:border-red-300 transition text-left cursor-pointer">
+                <button type="button" data-map-char-id="${subThreatChar.id}" class="mt-1 w-full flex items-center gap-1.5 rounded border border-red-400/35 bg-red-950/60 px-1.5 py-1 hover:border-red-300 transition text-left cursor-pointer">
                   <img src="${subThreatChar.img}" alt="${loc(subThreatChar.name)}" class="map-sub-thumb" />
                   <span class="font-mono-hud text-[9px] font-bold text-red-100 truncate">+ ${loc(subThreatChar.name)}</span>
                 </button>
@@ -3437,7 +3696,7 @@
         updatePlagueMapCard();
       }
 
-      // Hover over any map location icon immediately selects AND pins it in the top-left card
+      // Hover over any Season 1 map location icon immediately selects AND pins it in the top-left card
       const mapPinsContainer = document.getElementById('plague-map-pins');
       if (mapPinsContainer) {
         mapPinsContainer.addEventListener('mouseover', (e) => {
@@ -3449,19 +3708,281 @@
         });
       }
 
+      // ============================================================
+      // INTERACTIVE SEASON 2 JOURNEY MAP (12 CHAPTERS: CH. 13–24)
+      // ============================================================
+      const MAP_S2_THREATS = {
+        1:  { heroId: 1, heroLabel: { en: 'Friedrich, Mara, Rufus & Snow', pt: 'Friedrich, Mara, Rufus e Snow', es: 'Friedrich, Mara, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep01_death_plague.webp', threatName: { en: 'The Cellar Stalker', pt: 'O Predador do Porão', es: 'El Depredador del Sótano' }, danger: { en: 'Skeletal hyper-fast mutant & Mara’s infection crisis', pt: 'Mutante ultrarrápido no porão & infecção de Mara', es: 'Mutante ultrarrápido y la crisis de infección de Mara' } },
+        2:  { heroId: 5, heroLabel: { en: 'Mara, Friedrich, Rufus & Snow', pt: 'Mara, Friedrich, Rufus e Snow', es: 'Mara, Friedrich, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep02_death_plague.webp', threatName: { en: 'Coastal Infected Siege', pt: 'Cerco dos Infectados Costeiros', es: 'Asedio de Infectados Costeros' }, danger: { en: 'Blizzard stairway siege & Mara’s impossible recovery', pt: 'Cerco na escadaria sob nevasca & recuperação impossível', es: 'Asedio en la escalinata y recuperación imposible' } },
+        3:  { heroId: 1, heroLabel: { en: 'Friedrich, Mara, Rufus & Snow', pt: 'Friedrich, Mara, Rufus e Snow', es: 'Friedrich, Mara, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep03_death_plague.webp', threatName: { en: 'Frost-Hibernating Horde', pt: 'Horda Hibernando no Gelo', es: 'Horda Hibernando en el Hielo' }, danger: { en: 'Ice-buried infected waking at the touch of fire', pt: 'Infectados sob o gelo despertando com o calor', es: 'Infectados bajo el hielo despertando con el calor' } },
+        4:  { heroId: 5, heroLabel: { en: 'Mara & Friedrich',              pt: 'Mara e Friedrich',              es: 'Mara y Friedrich' },              threatImg: './assets/episodes/s2_ep04_death_plague.webp', threatName: { en: 'The 1346 Black Ship', pt: 'O Navio Negro de 1346', es: 'El Barco Negro de 1346' }, danger: { en: 'Alchemical cages, hesitating infected & armored riders', pt: 'Gaiolas alquímicas, hesitação arrepiante & cavaleiros', es: 'Jaulas alquímicas, duda escalofriante y jinetes' } },
+        5:  { heroId: 1, heroLabel: { en: 'Friedrich, Mara, Rufus & Snow', pt: 'Friedrich, Mara, Rufus e Snow', es: 'Friedrich, Mara, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep05_death_plague.webp', threatName: { en: 'Knights of the Order (1346)', pt: 'Cavaleiros da Ordem (1346)', es: 'Caballeros de la Orden (1346)' }, danger: { en: 'Crossbow firestorm, war hounds & bridge ambush', pt: 'Chuva de bestas, cães blindados & emboscada na ponte', es: 'Ballestas incendiarias, sabuesos y emboscada' } },
+        6:  { heroId: 5, heroLabel: { en: 'Mara & Friedrich',              pt: 'Mara e Friedrich',              es: 'Mara y Friedrich' },              threatImg: './assets/episodes/s2_ep06_death_plague.webp', threatName: { en: 'Three-Way Monastery Inferno', pt: 'Inferno Triplo no Mosteiro', es: 'Infierno Triple en el Monasterio' }, danger: { en: 'Burning ruins, Order assault & collapsing iron grate', pt: 'Ruínas em chamas, Ordem vs Infectados & grade de ferro', es: 'Ruinas en llamas, Orden vs Infectados y reja de hierro' } },
+        7:  { heroId: 1, heroLabel: { en: 'Friedrich, Mara, Rufus & Snow', pt: 'Friedrich, Mara, Rufus e Snow', es: 'Friedrich, Mara, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep07_death_plague.webp', threatName: { en: 'The 1346–1361 Archives', pt: 'Os Arquivos 1346–1361', es: 'Los Archivos 1346–1361' }, danger: { en: 'Forbidden scrolls & Order breach with black powder', pt: 'Pergaminhos proibidos & invasão com pólvora negra', es: 'Pergaminos prohibidos y brecha con pólvora negra' } },
+        8:  { heroId: 1, heroLabel: { en: 'Friedrich (Captured)',          pt: 'Friedrich (Capturado)',         es: 'Friedrich (Capturado)' },         threatImg: './assets/episodes/s2_ep08_death_plague.webp', threatName: { en: 'Chained Frost Giant & Alchemist', pt: 'Gigante do Gelo & Alquimista', es: 'Gigante de Hielo y Alquimista' }, danger: { en: 'Splitting glacier chasm — Friedrich captured in chains', pt: 'Geleira rachando — Friedrich capturado pela Ordem', es: 'Glaciar quebrado — Friedrich capturado por la Orden' } },
+        9:  { heroId: 5, heroLabel: { en: 'Mara, Rufus & Snow',            pt: 'Mara, Rufus e Snow',            es: 'Mara, Rufus y Snow' },            threatImg: './assets/episodes/s2_ep09_death_plague.webp', threatName: { en: 'Order Mountain Outpost', pt: 'Posto Avançado da Ordem', es: 'Puesto Avanzado de la Orden' }, danger: { en: 'Extreme glacial cold & five armored knights ambushed', pt: 'Frio extremo & emboscada contra cinco cavaleiros', es: 'Frío extremo y emboscada a cinco caballeros' } },
+        10: { heroId: 5, heroLabel: { en: 'Mara, Rufus, Snow & Friedrich', pt: 'Mara, Rufus, Snow e Friedrich', es: 'Mara, Rufus, Snow y Friedrich' }, threatImg: './assets/episodes/s2_ep10_death_plague.webp', threatName: { en: 'Failed Experiments Tunnels', pt: 'Túneis dos Experimentos Falhos', es: 'Túneles de Experimentos Fallidos' }, danger: { en: 'Disposal tunnels infiltration & Friedrich’s execution order', pt: 'Infiltração nos túneis & ordem de execução de Friedrich', es: 'Infiltración en túneles y ejecución de Friedrich' } },
+        11: { heroId: 5, heroLabel: { en: 'Mara & Friedrich',              pt: 'Mara e Friedrich',              es: 'Mara y Friedrich' },              threatImg: './assets/episodes/s2_ep11_death_plague.webp', threatName: { en: 'Pure Plague Vapor & First Mask', pt: 'Vapor da Praga & Primeira Máscara', es: 'Vapor de Peste y Primera Máscara' }, danger: { en: 'Lethal plague cloud & release of the 1346 Original', pt: 'Nuvem tóxica letal & o Primeiro Experimento de 1346', es: 'Nube tóxica letal y el Primer Experimento de 1346' } },
+        12: { heroId: 1, heroLabel: { en: 'Friedrich, Mara, Rufus & Snow', pt: 'Friedrich, Mara, Rufus e Snow', es: 'Friedrich, Mara, Rufus y Snow' }, threatImg: './assets/episodes/s2_ep12_death_plague.webp', threatName: { en: 'First Experiment of 1346', pt: 'Primeiro Experimento de 1346', es: 'Primer Experimento de 1346' }, danger: { en: 'Collapsing Iron Bastion & Season 2 final reckoning', pt: 'Colapso do Bastião de Ferro & batalha final da Season 2', es: 'Colapso del Bastión de Hierro y batalla final' } }
+      };
+
+      const MAP_S2_POINTS = [
+        { num: 1,  ch: 13, arc: 'coast',   x: 12.5, y: 67, icon: LIGHTHOUSE_ICON_SVG, place: { en: 'Island Lighthouse Cellar',         pt: 'Porão do Farol na Ilha',          es: 'Sótano del Faro en la Isla' } },
+        { num: 2,  ch: 14, arc: 'coast',   x: 19.0, y: 75, icon: '❄️', place: { en: 'Blizzard Cliff Stairway',          pt: 'Escadaria do Penhasco Gelado',    es: 'Escalinata del Acantilado Helado' } },
+        { num: 3,  ch: 15, arc: 'coast',   x: 31.5, y: 82, icon: '🔥', place: { en: 'Frozen Causeway & Harbor Village', pt: 'Passarela e Vila Portuária',      es: 'Calzada Helada y Puerto' } },
+        { num: 4,  ch: 16, arc: 'coast',   x: 36.5, y: 62, icon: '⛵', place: { en: 'The Black Ship (1346)',            pt: 'O Navio Negro (1346)',            es: 'El Barco Negro (1346)' } },
+        { num: 5,  ch: 17, arc: 'order',   x: 55.5, y: 79, icon: '🏹', place: { en: 'Pine Gorge Stone Bridge',          pt: 'Ponte do Desfiladeiro Gelado',    es: 'Puente del Desfiladero Helado' } },
+        { num: 6,  ch: 18, arc: 'order',   x: 59.0, y: 47, icon: '⛪', place: { en: 'The Broken Mountain Monastery',    pt: 'Mosteiro em Ruínas nas Montanhas', es: 'Monasterio Roto en las Montañas' } },
+        { num: 7,  ch: 19, arc: 'order',   x: 64.5, y: 56, icon: '📜', place: { en: 'Year Zero Secret Archive',         pt: 'Arquivo Secreto Ano Zero',        es: 'Archivo Secreto Año Cero' } },
+        { num: 8,  ch: 20, arc: 'order',   x: 75.0, y: 54, icon: '🧊', place: { en: 'The Splitting White Glacier',      pt: 'A Geleira Branca Rachada',        es: 'El Glaciar Blanco Quebrado' } },
+        { num: 9,  ch: 21, arc: 'bastion', x: 75.5, y: 39, icon: '🐺', place: { en: 'Glacial Ridge & Outpost',          pt: 'Cume Glacial e Posto Avançado',   es: 'Cumbre Glacial y Puesto Avanzado' } },
+        { num: 10, ch: 22, arc: 'bastion', x: 80.0, y: 30, icon: '⛓️', place: { en: 'Iron Bastion Drainage Tunnels',    pt: 'Túneis do Bastião de Ferro',      es: 'Túneles del Bastión de Hierro' } },
+        { num: 11, ch: 23, arc: 'bastion', x: 84.5, y: 22, icon: '☣️', place: { en: 'Alchemical Laboratory Core',       pt: 'Laboratório Alquímico Central',   es: 'Laboratorio Alquímico Central' } },
+        { num: 12, ch: 24, arc: 'bastion', x: 89.5, y: 28, icon: '💀', place: { en: 'Burning Courtyard • Dawn of Bones', pt: 'Pátio em Chamas • Dawn of Bones', es: 'Patio en Llamas • Dawn of Bones' } }
+      ];
+
+      let activeMapSeason = 'season1';
+      let activeS2MapEp = 1;
+
+      function updateSeason2PlagueMapCard() {
+        const pinsEl = document.getElementById('plague-map-s2-pins');
+        const stripEl = document.getElementById('plague-map-s2-strip');
+        const overlayEl = document.getElementById('plague-map-s2-overlay-card');
+
+        if (pinsEl) {
+          pinsEl.querySelectorAll('[data-map-s2-ep]').forEach(btn => {
+            btn.classList.toggle('is-active', Number(btn.dataset.mapS2Ep) === activeS2MapEp);
+          });
+        }
+        if (stripEl) {
+          stripEl.querySelectorAll('[data-map-s2-ep]').forEach(btn => {
+            const n = Number(btn.dataset.mapS2Ep);
+            const isActive = n === activeS2MapEp;
+            const ptItem = MAP_S2_POINTS.find(p => p.num === n);
+            const arc = ptItem ? ptItem.arc : 'coast';
+            const activeCls = arc === 'coast'
+              ? 'border-sky-300 bg-sky-600 text-white'
+              : arc === 'bastion'
+                ? 'border-red-400 bg-red-600 text-white'
+                : 'border-amber-300 bg-amber-600 text-white';
+            const idleCls = 'border-amber-500/25 bg-[#0b1315]/85 text-[#cfe0d6] hover:border-emerald-400/50 hover:text-white';
+            btn.className = `inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer ${isActive ? activeCls : idleCls}`;
+          });
+        }
+
+        const pt = MAP_S2_POINTS.find(p => p.num === activeS2MapEp) || MAP_S2_POINTS[0];
+        const ep = SEASON2_EPISODES.find(e => e.num === pt.num) || SEASON2_EPISODES[0];
+        const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
+        const href = hasYt ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+        const cleanTitle = loc(ep.title).replace(':', ' —');
+        const taglineText = ep.tagline ? loc(ep.tagline) : '';
+        const rawSyn = loc(ep.synopsis);
+        const synParts = rawSyn.split(' — ');
+        const isCoast = ep.arc === 'coast';
+        const isBastion = ep.arc === 'bastion';
+        const synHtml = synParts.length === 2
+          ? `<span class="font-semibold ${isCoast ? 'text-sky-200' : isBastion ? 'text-red-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
+          : rawSyn;
+        const arcBadgeText = isCoast
+          ? (currentLang === 'pt' ? 'ARCO I • COSTA GELADA' : currentLang === 'es' ? 'ARCO I • COSTA HELADA' : 'ARC I • FROZEN COAST')
+          : isBastion
+            ? (currentLang === 'pt' ? 'ARCO III • BASTIÃO DE FERRO' : currentLang === 'es' ? 'ARCO III • BASTIÓN DE HIERRO' : 'ARC III • IRON BASTION')
+            : (currentLang === 'pt' ? 'ARCO II • ORDEM DE 1346' : currentLang === 'es' ? 'ARCO II • ORDEN DE 1346' : 'ARC II • ORDER OF 1346');
+        const statusText = hasYt
+          ? (currentLang === 'pt' ? `● NO AR • ${loc(ep.shortDate)}` : currentLang === 'es' ? `● EN VIVO • ${loc(ep.shortDate)}` : `● LIVE NOW • ${loc(ep.shortDate)}`)
+          : (currentLang === 'pt' ? '⚙ EM PRODUÇÃO' : currentLang === 'es' ? '⚙ EN PRODUCCIÓN' : '⚙ IN PRODUCTION');
+        const ytBtnText = hasYt
+          ? (currentLang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : currentLang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗')
+          : (currentLang === 'pt' ? 'TEMPORADA 2 • EM BREVE ↗' : currentLang === 'es' ? 'TEMPORADA 2 • PRÓXIMAMENTE ↗' : 'SEASON 2 • COMING SOON ↗');
+        const statusCls = hasYt
+          ? 'bg-emerald-400 text-[#04120c]'
+          : 'border border-amber-400/60 bg-amber-950/90 text-amber-200';
+        const ytBtnCls = hasYt
+          ? 'bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/60 shadow-[0_6px_20px_rgba(255,0,51,0.35)]'
+          : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65';
+        const overlayTone = isCoast ? 'is-north' : isBastion ? 'is-bastion' : 'is-premiere';
+
+        const tm = MAP_S2_THREATS[ep.num] || null;
+        const heroChar = tm ? CHARACTERS.find(c => c.id === tm.heroId) : null;
+        const threatBadgeLbl = currentLang === 'pt' ? '☠️ DESAFIO' : currentLang === 'es' ? '☠️ PELIGRO' : '☠️ THREAT';
+        const charLbl = currentLang === 'pt' ? 'PROTAGONISTAS' : currentLang === 'es' ? 'PROTAGONISTAS' : 'PROTAGONISTS';
+
+        const threatCardHtml = tm ? `
+          <div class="dp-map-threat-card ${isCoast ? 'is-north' : ''}">
+            ${heroChar ? `
+              <button type="button" data-map-char-id="${heroChar.id}" class="map-hero-row">
+                <img src="${heroChar.img}" alt="${loc(tm.heroLabel)}" class="map-hero-avatar" />
+                <div class="min-w-0 leading-tight">
+                  <div class="font-mono-hud text-[8px] font-bold uppercase tracking-widest text-[var(--t-brass)]">${charLbl}</div>
+                  <div class="font-gothic text-[11px] font-bold text-emerald-50 truncate">${loc(tm.heroLabel)}</div>
+                </div>
+              </button>
+            ` : ''}
+            <div class="relative block aspect-video w-full overflow-hidden bg-black border-b border-red-500/35">
+              <img src="${tm.threatImg}" alt="${loc(tm.threatName)}" class="h-full w-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+              <span class="font-mono-hud map-threat-pill">${threatBadgeLbl}</span>
+            </div>
+            <div class="p-2.5 space-y-1">
+              <div class="font-gothic text-xs font-black text-[#fff4e0] leading-tight">${loc(tm.threatName)}</div>
+              <p class="text-[10px] text-red-200/85 leading-snug">${loc(tm.danger)}</p>
+            </div>
+          </div>
+        ` : '';
+
+        if (overlayEl) {
+          overlayEl.innerHTML = `
+            <div class="dp-map-overlay-card ${overlayTone}">
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-[var(--t-brass)]/35">
+                <img src="${ep.thumb}" alt="${loc(ep.title)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">${pt.icon} S02E${String(ep.num).padStart(2, '0')} • CH. ${pt.ch}</span>
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">${ep.duration}</span>
+              </a>
+              <div class="p-3.5 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${isCoast ? 'bg-sky-600' : isBastion ? 'bg-red-600' : 'bg-amber-600'} text-white">${arcBadgeText}</span>
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${statusCls}">${statusText}</span>
+                </div>
+                <h3 class="font-gothic text-sm lg:text-base font-black text-[#faf6ec] leading-snug">DEATH PLAGUE: ${cleanTitle}</h3>
+                ${taglineText ? `<div class="font-mono-hud text-[9px] font-bold uppercase tracking-wider text-[var(--t-brass)]">“${taglineText}”</div>` : ''}
+                <div class="font-mono-hud text-[10px] font-bold uppercase text-emerald-200/90 truncate">${pt.icon} ${loc(pt.place)}</div>
+                <p class="text-[11px] text-[#d4e2da] leading-snug">${synHtml}</p>
+                <div class="pt-1">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition">
+                    ${YT_ICON_SVG}
+                    <span>${ytBtnText}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            ${threatCardHtml}
+          `;
+        }
+      }
+
+      function renderSeason2PlagueMap() {
+        const svgEl = document.getElementById('plague-map-s2-svg');
+        const pinsEl = document.getElementById('plague-map-s2-pins');
+        const stripEl = document.getElementById('plague-map-s2-strip');
+        if (!svgEl || !pinsEl) return;
+
+        const arc1Pts = MAP_S2_POINTS.slice(0, 4).map(p => `${p.x},${p.y}`).join(' ');
+        const arc2Pts = MAP_S2_POINTS.slice(3, 8).map(p => `${p.x},${p.y}`).join(' ');
+        const arc3Pts = MAP_S2_POINTS.slice(7, 12).map(p => `${p.x},${p.y}`).join(' ');
+        const makeS2Arrow = (fromPt, toPt, fill, t = 0.56) => {
+          const dx = (toPt.x - fromPt.x) * 16;
+          const dy = (toPt.y - fromPt.y) * 9;
+          const len = Math.hypot(dx, dy) || 1;
+          const ux = dx / len, uy = dy / len;
+          const px = -uy, py = ux;
+          const tx = fromPt.x + (toPt.x - fromPt.x) * t;
+          const ty = fromPt.y + (toPt.y - fromPt.y) * t;
+          const L = 18, W = 10;
+          const b1x = tx - (ux * L - px * W) / 16, b1y = ty - (uy * L - py * W) / 9;
+          const b2x = tx - (ux * L + px * W) / 16, b2y = ty - (uy * L + py * W) / 9;
+          return `<polygon points="${tx.toFixed(2)},${ty.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#071012" stroke-width="0.22" />`;
+        };
+        const arrowsSvg = [
+          makeS2Arrow(MAP_S2_POINTS[2], MAP_S2_POINTS[3], '#7dd3fc', 0.54),
+          makeS2Arrow(MAP_S2_POINTS[3], MAP_S2_POINTS[4], '#fbbf24', 0.54),
+          makeS2Arrow(MAP_S2_POINTS[4], MAP_S2_POINTS[5], '#fbbf24', 0.54),
+          makeS2Arrow(MAP_S2_POINTS[6], MAP_S2_POINTS[7], '#fbbf24', 0.56),
+          makeS2Arrow(MAP_S2_POINTS[7], MAP_S2_POINTS[8], '#f87171', 0.56),
+          makeS2Arrow(MAP_S2_POINTS[9], MAP_S2_POINTS[10], '#f87171', 0.55)
+        ].join('');
+
+        svgEl.innerHTML = `
+          <defs>
+            <radialGradient id="dpS2LighthouseGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.52" />
+              <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="dpS2BastionGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.48" />
+              <stop offset="60%" stop-color="#f97316" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="12.5" cy="64" r="6.2" fill="url(#dpS2LighthouseGlow)" />
+          <circle cx="85" cy="25" r="8.2" fill="url(#dpS2BastionGlow)" />
+          <polyline points="${arc1Pts}" class="dp-route-line" stroke="rgba(56, 189, 248, 0.34)" stroke-width="1.4" />
+          <polyline points="${arc1Pts}" class="dp-route-line" stroke="#7dd3fc" stroke-width="0.6" />
+          <polyline points="${arc2Pts}" class="dp-route-line" stroke="rgba(245, 158, 11, 0.32)" stroke-width="1.4" />
+          <polyline points="${arc2Pts}" class="dp-route-line" stroke="#fbbf24" stroke-width="0.6" />
+          <polyline points="${arc3Pts}" class="dp-route-line" stroke="rgba(239, 68, 68, 0.34)" stroke-width="1.4" />
+          <polyline points="${arc3Pts}" class="dp-route-line" stroke="#f87171" stroke-width="0.62" />
+          ${arrowsSvg}
+        `;
+
+        pinsEl.innerHTML = MAP_S2_POINTS.map(pt => {
+          const isActive = pt.num === activeS2MapEp;
+          const toneCls = pt.arc === 'coast' ? 'dp-map-pin-north' : pt.arc === 'bastion' ? 'dp-map-pin-bastion' : 'dp-map-pin-premiere';
+          const edgeCls = pt.x <= 25 ? 'dp-map-pin-left' : pt.x >= 76 ? 'dp-map-pin-right' : '';
+          const tm = MAP_S2_THREATS[pt.num];
+          return `
+            <button type="button" data-map-s2-ep="${pt.num}" style="left:${pt.x}%;top:${pt.y}%;" class="dp-map-pin ${toneCls} ${edgeCls} ${isActive ? 'is-active' : ''}" aria-label="CH. ${pt.ch} — ${loc(pt.place)}">
+              <span class="dp-map-pin-icon" aria-hidden="true">${pt.icon}</span>
+              <span class="dp-map-pin-num">${pt.ch}</span>
+              <span class="dp-map-tooltip">CH.${pt.ch} • ${loc(pt.place)}${tm ? ` • ☠️ ${loc(tm.threatName)}` : ''}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (stripEl) {
+          stripEl.innerHTML = MAP_S2_POINTS.map(pt => {
+            return `<button type="button" data-map-s2-ep="${pt.num}" class="inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 shrink-0 transition cursor-pointer"><span>${pt.icon}</span><span>${pt.ch}</span></button>`;
+          }).join('');
+        }
+
+        updateSeason2PlagueMapCard();
+      }
+
+      function selectSeason2MapEpisode(num) {
+        const nextEp = ((num - 1 + 12) % 12) + 1;
+        if (nextEp === activeS2MapEp && document.querySelector('#plague-map-s2-overlay-card .dp-map-overlay-card')) return;
+        activeS2MapEp = nextEp;
+        updateSeason2PlagueMapCard();
+      }
+
+      const mapS2PinsContainer = document.getElementById('plague-map-s2-pins');
+      if (mapS2PinsContainer) {
+        mapS2PinsContainer.addEventListener('mouseover', (e) => {
+          const pin = e.target.closest('[data-map-s2-ep]');
+          if (pin) {
+            stopMapTour();
+            selectSeason2MapEpisode(Number(pin.dataset.mapS2Ep));
+          }
+        });
+      }
+
       document.addEventListener('click', (e) => {
         const pin = e.target.closest('[data-map-ep]');
         if (pin) {
           stopMapTour();
           selectMapEpisode(Number(pin.dataset.mapEp));
+          return;
+        }
+        const s2Pin = e.target.closest('[data-map-s2-ep]');
+        if (s2Pin) {
+          stopMapTour();
+          selectSeason2MapEpisode(Number(s2Pin.dataset.mapS2Ep));
         }
       });
 
       const btnMapPrev = document.getElementById('btn-map-prev');
       const btnMapNext = document.getElementById('btn-map-next');
       const btnMapTour = document.getElementById('btn-map-tour');
-      if (btnMapPrev) btnMapPrev.addEventListener('click', () => { stopMapTour(); selectMapEpisode(activeMapEp - 1); });
-      if (btnMapNext) btnMapNext.addEventListener('click', () => { stopMapTour(); selectMapEpisode(activeMapEp + 1); });
+      if (btnMapPrev) btnMapPrev.addEventListener('click', () => {
+        stopMapTour();
+        if (activeMapSeason === 'season2') selectSeason2MapEpisode(activeS2MapEp - 1);
+        else selectMapEpisode(activeMapEp - 1);
+      });
+      if (btnMapNext) btnMapNext.addEventListener('click', () => {
+        stopMapTour();
+        if (activeMapSeason === 'season2') selectSeason2MapEpisode(activeS2MapEp + 1);
+        else selectMapEpisode(activeMapEp + 1);
+      });
       if (btnMapTour) {
         btnMapTour.addEventListener('click', () => {
           if (mapTourTimer) {
@@ -3470,7 +3991,10 @@
             const lbl = document.getElementById('label-map-tour');
             if (lbl) lbl.textContent = currentLang === 'pt' ? 'PARAR TOUR' : currentLang === 'es' ? 'PARAR TOUR' : 'STOP TOUR';
             btnMapTour.firstChild.textContent = '⏸ ';
-            mapTourTimer = setInterval(() => selectMapEpisode(activeMapEp + 1), 3500);
+            mapTourTimer = setInterval(() => {
+              if (activeMapSeason === 'season2') selectSeason2MapEpisode(activeS2MapEp + 1);
+              else selectMapEpisode(activeMapEp + 1);
+            }, 3500);
           }
         });
       }
@@ -3662,79 +4186,86 @@
           `;
         }).join('');
 
-        // Season 2 Codex Cards (same layout & mobile behavior as Season 1)
+        // Season 2 Codex Cards — 12 Chapters (Ch. 13–24) across 3 Arcs
         const s2Grid = document.getElementById('season2-episodes-grid');
         if (s2Grid && typeof SEASON2_EPISODES !== 'undefined') {
-          const s2TagPrefix = currentLang === 'pt' ? 'TEMP. 2 • CAP.' : currentLang === 'es' ? 'TEMP. 2 • CAP.' : 'S2 • CHAPTER';
+          const s2ArcLabels = {
+            coast:   currentLang === 'pt' ? '❄️ ARCO I • COSTA GELADA'     : currentLang === 'es' ? '❄️ ARCO I • COSTA HELADA'     : '❄️ ARC I • FROZEN COAST',
+            order:   currentLang === 'pt' ? '⚔️ ARCO II • ORDEM DE 1346'   : currentLang === 'es' ? '⚔️ ARCO II • ORDEN DE 1346'   : '⚔️ ARC II • ORDER OF 1346',
+            bastion: currentLang === 'pt' ? '🔥 ARCO III • BASTIÃO DE FERRO' : currentLang === 'es' ? '🔥 ARCO III • BASTIÓN DE HIERRO' : '🔥 ARC III • IRON BASTION'
+          };
           const s2InProdLabel = currentLang === 'pt' ? '⚙ EM PRODUÇÃO' : currentLang === 'es' ? '⚙ EN PRODUCCIÓN' : '⚙ IN PRODUCTION';
-          const s2InDevLabel = currentLang === 'pt' ? '✦ EM DESENVOLVIMENTO' : currentLang === 'es' ? '✦ EN DESARROLLO' : '✦ IN DEVELOPMENT';
-          const s2SubBadge = currentLang === 'pt' ? 'TEMPORADA 2 • EM BREVE' : currentLang === 'es' ? 'TEMPORADA 2 • PRÓXIMAMENTE' : 'SEASON 2 • COMING SOON';
           const s2SoonCta = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRÓXIMAMENTE EN YOUTUBE ↗' : 'COMING SOON ON YOUTUBE ↗';
           s2Grid.innerHTML = SEASON2_EPISODES.map((ep) => {
             const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
-            const isNorth = ep.arc === 'north';
+            const isCoast = ep.arc === 'coast';
+            const isBastion = ep.arc === 'bastion';
             const href = hasYt ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
             const titleText = loc(ep.title);
             const cleanTitle = titleText.replace(':', ' —');
+            const taglineText = ep.tagline ? loc(ep.tagline) : '';
             const rawSyn = loc(ep.synopsis);
             const synParts = rawSyn.split(' — ');
             const synHtml = synParts.length === 2
-              ? `<span class="font-semibold ${isNorth ? 'text-sky-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
+              ? `<span class="font-semibold ${isCoast ? 'text-sky-200' : isBastion ? 'text-red-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
               : rawSyn;
-            const pct = hasYt ? 100 : Math.max(0, Math.min(100, Number(ep.progress) || 0));
-            const isActiveProd = ep.stage === 'production';
+            const epCodeStr = `S02E${String(ep.num).padStart(2, '0')} • ${chapterPrefix} ${ep.chapterNum}`;
             const chapterBadgeClass = hasYt
-              ? 'bg-amber-600 text-white'
-              : isNorth
+              ? 'bg-emerald-400 text-[#04120c]'
+              : isCoast
                 ? 'bg-sky-600 text-white'
-                : 'bg-[var(--t-accent)] text-white';
+                : isBastion
+                  ? 'bg-red-600 text-white'
+                  : 'bg-amber-600 text-white';
+            const arcPillClass = isCoast
+              ? 'border-sky-400/55 bg-sky-950/65 text-sky-200'
+              : isBastion
+                ? 'border-red-400/50 bg-red-950/60 text-red-200'
+                : 'border-amber-400/60 bg-amber-950/65 text-amber-200';
             const statusPillClass = hasYt
               ? 'bg-emerald-400 text-[#04120c]'
-              : (isActiveProd
-                ? 'border border-amber-400/70 bg-amber-950/90 text-amber-200'
-                : 'border border-sky-400/55 bg-sky-950/65 text-sky-200');
-            const schedulePillClass = hasYt
-              ? 'border-amber-400/60 bg-amber-950/65 text-amber-200'
-              : isNorth
-                ? 'border-sky-400/55 bg-sky-950/65 text-sky-200'
-                : 'border-emerald-400/50 bg-emerald-950/65 text-emerald-200';
+              : 'border border-amber-400/60 bg-amber-950/90 text-amber-200';
             const thumbBadgeClass = hasYt
               ? 'bg-emerald-400 text-[#04120c]'
               : 'bg-black/85 border border-amber-400/55 text-amber-200';
             const barGradient = hasYt
               ? 'from-amber-400 via-yellow-300 to-emerald-400'
-              : isNorth
+              : isCoast
                 ? 'from-sky-400 via-cyan-300 to-amber-300'
-                : 'from-amber-500 via-amber-300 to-emerald-400';
-            const statusLabel = hasYt ? premiereTodayLabel : (isActiveProd ? s2InProdLabel : s2InDevLabel);
-            const subBadgeLabel = hasYt ? `${releasedPrefix} • ${loc(ep.releaseDate)}` : s2SubBadge;
+                : isBastion
+                  ? 'from-amber-500 via-amber-300 to-emerald-400'
+                  : 'from-amber-500 via-amber-300 to-emerald-400';
+            const pct = hasYt ? 100 : (Number(ep.progress) || 20);
+            const statusLabel = hasYt ? premiereTodayLabel : s2InProdLabel;
+            const arcLabel = s2ArcLabels[ep.arc] || s2ArcLabels.coast;
             const ctaLabel = hasYt ? premiereCta : s2SoonCta;
-            const thumbCornerText = hasYt ? `● ${loc(ep.shortDate)}` : (isActiveProd ? s2InProdLabel : comingSoonShort);
+            const thumbCornerText = hasYt ? `● ${loc(ep.shortDate)}` : `S02E${String(ep.num).padStart(2, '0')} • ${comingSoonShort}`;
             const mobileRightAction = hasYt
               ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${premiereCta} — ${titleText}" title="${premiereCta}">${YT_SQ_PLAY_SVG}</a>`
               : `<span class="mobile-soon-badge">${comingSoonShort}</span>`;
             return `
-              <div class="dp-ep-wrap ${isNorth ? 'dp-ep-wrap-north' : ''}">
-                <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="DEATH PLAGUE S2: ${cleanTitle}"></a>
-                  <div class="relative w-full sm:w-80 md:w-[356px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
+              <div class="dp-ep-wrap ${isCoast ? 'dp-ep-wrap-north' : ''}">
+                <div class="dp-ep-row ${isCoast ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="DEATH PLAGUE: ${cleanTitle}"></a>
+                  <div class="relative w-full sm:w-80 md:w-[356px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 ${isCoast ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
                     <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
                     <span class="font-mono-hud absolute bottom-2 left-2 rounded px-2 py-0.5 text-[10px] font-black uppercase shadow ${thumbBadgeClass}">${thumbCornerText}</span>
                     <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white shadow">${ep.duration}</span>
                   </div>
-                  <div class="flex-1 p-4 sm:px-6 sm:py-5 flex flex-col justify-center gap-2.5 min-w-0">
+                  <div class="flex-1 p-4 sm:px-6 sm:py-5 flex flex-col justify-center gap-2 min-w-0">
                     <div class="flex flex-wrap items-center gap-2 font-mono-hud">
-                      <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${chapterBadgeClass}">${s2TagPrefix} ${ep.num}</span>
+                      <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${chapterBadgeClass}">${epCodeStr}</span>
+                      <span class="rounded border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${arcPillClass}">${arcLabel}</span>
                       <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusPillClass}">${statusLabel}</span>
-                      <span class="rounded border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${schedulePillClass}">${subBadgeLabel}</span>
                     </div>
-                    <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug tracking-wide group-hover:text-[var(--t-accent-soft)] transition">DEATH PLAGUE S2: ${cleanTitle}</h3>
+                    <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug tracking-wide group-hover:text-[var(--t-accent-soft)] transition">DEATH PLAGUE: ${cleanTitle}</h3>
+                    ${taglineText ? `<div class="font-mono-hud text-[11px] font-bold uppercase tracking-wider text-[var(--t-brass)]">“${taglineText}”</div>` : ''}
                     <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
                     <div class="flex items-center gap-2.5 sm:gap-3 pt-1">
                       <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-md">
                         <div class="h-full rounded-full bg-gradient-to-r ${barGradient}" style="width:${pct}%"></div>
                       </div>
-                      <span class="font-mono-hud text-[10px] font-bold uppercase ${hasYt ? 'text-emerald-300' : 'text-amber-200'}">${pct}%</span>
+                      <span class="font-mono-hud text-[10px] font-bold uppercase ${hasYt ? 'text-emerald-300' : 'text-amber-200'}">${hasYt ? '100%' : comingSoonShort}</span>
                       <span class="ep-desktop-cta ${hasYt ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60' : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0 transition">
                         ${YT_ICON_SVG}
                         <span>${ctaLabel}</span>
@@ -3751,8 +4282,9 @@
         // Characters, Companions & Bestiary (14 Entries)
         renderCharacters();
 
-        // Interactive 14th-Century Plague Journey Map (12 Episode Pins)
+        // Interactive 14th-Century Plague Journey Maps (Season 1 + Season 2)
         renderPlagueMap();
+        if (typeof renderSeason2PlagueMap === 'function') renderSeason2PlagueMap();
       }
 
       document.addEventListener('click', (e) => {
