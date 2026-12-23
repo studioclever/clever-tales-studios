@@ -1654,7 +1654,7 @@
         </div>
       </div>
 
-      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (Coming Soon) -->
+      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (In Production) -->
       <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="dp-cross">✝</span>
@@ -1663,55 +1663,34 @@
         </button>
         <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
         <button type="button" role="tab" aria-selected="false" data-season-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
           <span data-i18n="season_tab_2">SEASON 2</span>
-          <span class="rounded border border-amber-400/30 bg-black/45 px-1.5 py-0.5 text-[10px] font-bold text-amber-200/80" data-i18n="season_coming_soon">COMING SOON</span>
+          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="season_coming_soon">IN PRODUCTION</span>
         </button>
       </div>
 
       <!-- SUB-PANEL 1: SEASON 1 (12 INTERCONNECTED CHAPTERS) -->
       <div id="death-panel-season1" class="space-y-4">
-        <div class="hud-panel rounded-xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-            <span class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
-              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
-              <span data-i18n="s1_banner_status">EP. 01–08 LIVE NOW • EP. 09–12 SCHEDULED</span>
-            </span>
-            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-black">
-              <span class="rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">I – X • OUTBREAK</span>
-              <span class="rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">XI – XII • THE NORTH</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[11px]">
-            <span data-i18n="s1_summary_line" class="text-amber-100/85 font-bold uppercase">12 OFFICIAL YOUTUBE CHAPTERS • FRIEDRICH &amp; RUFUS (I–X) • MARA &amp; SNOW (XI–XII)</span>
-          </div>
-          <div class="h-2 w-full overflow-hidden rounded-full bg-black/60 border border-amber-500/25">
-            <div class="h-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] via-75% to-sky-400 transition-all duration-500" style="width: 100%;"></div>
-          </div>
-        </div>
-
         <div id="episodes-grid" class="dp-codex-list space-y-4"></div>
       </div>
 
-      <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
-      <div id="death-panel-season2" class="hidden">
-        <div class="hud-panel relative rounded-xl p-6 sm:p-10 text-center space-y-4">
-          <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-tr" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
-          <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
-          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-200">
-            <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
-            <span data-i18n="s2_badge">IN PRE-PRODUCTION • COMING SOON</span>
-          </span>
-          <h3 data-i18n="s2_title" class="font-display-gothic text-2xl sm:text-3xl font-black uppercase tracking-wide plague-title-metal">DEATH PLAGUE CHRONICLES — SEASON 2</h3>
-          <p data-i18n="s2_desc" class="mx-auto max-w-2xl font-chronicle text-base sm:text-lg text-[#dfe9e2] leading-relaxed">
-            After Chapter Twelve ends on a knife-edge across the frozen lake, Season 2 points directly toward the convergence of Friedrich &amp; Rufus with Mara &amp; Snow — exclusively on YouTube.
-          </p>
-          <div class="pt-2">
-            <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
-              <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
-            </a>
+      <!-- SUB-PANEL 2: SEASON 2 (CODEX STYLE MATCHING SEASON 1) -->
+      <div id="death-panel-season2" class="hidden space-y-4">
+        <div id="season2-episodes-grid" class="dp-codex-list space-y-4"></div>
+
+        <div class="hud-panel rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 border border-amber-500/35">
+          <div class="space-y-1 min-w-0">
+            <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-wider text-amber-200">
+              <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
+              <span data-i18n="s2_badge">IN PRODUCTION • NEW CHAPTERS IN PROGRESS</span>
+            </div>
+            <p data-i18n="s2_desc" class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">
+              More Season 2 chapters are currently being written and produced — subscribe on @BloodChronicles for official release dates and trailers.
+            </p>
           </div>
+          <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider shrink-0">
+            <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
+          </a>
         </div>
       </div>
 
@@ -2238,6 +2217,79 @@
       ];
 
       // ============================================================
+      // 1B. SEASON 2 — CHAPTERS IN DEVELOPMENT / PRODUCTION
+      //     Paste any YouTube ID into `youtubeId` to activate LIVE status
+      // ============================================================
+      const SEASON2_EPISODES = [
+        {
+          num: 1,
+          roman: 'I',
+          duration: 'TBA',
+          arc: 'north',
+          stage: 'production',
+          progress: 25,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep01_death_plague.webp',
+          title: {
+            en: 'Chapter One: Convergence on the Ice',
+            pt: 'Capítulo I: Convergência no Gelo',
+            es: 'Capítulo I: Convergencia en el Hielo'
+          },
+          synopsis: {
+            en: 'Friedrich & Rufus • Mara & Snow • Lighthouse Shore — Season 2 Premiere. After the frozen lake cliffhanger, the two survivors and their hounds finally cross paths.',
+            pt: 'Friedrich e Rufus • Mara e Snow • Costa do Farol — Estreia da Temporada 2. Após o final no lago congelado, os dois sobreviventes e seus cães finalmente se encontram.',
+            es: 'Friedrich y Rufus • Mara y Snow • Costa del Faro — Estreno Temporada 2. Tras el final sobre el lago helado, ambos supervivientes y sus perros finalmente se cruzan.'
+          }
+        },
+        {
+          num: 2,
+          roman: 'II',
+          duration: 'TBA',
+          arc: 'outbreak',
+          stage: 'development',
+          progress: 15,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep02_death_plague.webp',
+          title: {
+            en: 'Chapter Two: The Plague Citadel',
+            pt: 'Capítulo II: A Cidadela da Praga',
+            es: 'Capítulo II: La Ciudadela de la Peste'
+          },
+          synopsis: {
+            en: 'Obsidian Fortress • Emerald Mist • Uneasy Alliance — Season 2 continues as Friedrich and Mara march toward the mountain stronghold where the new mutation was born.',
+            pt: 'Fortaleza Obsidiana • Névoa Esmeralda • Aliança — A Temporada 2 avança com Friedrich e Mara marchando rumo à fortaleza onde a nova mutação nasceu.',
+            es: 'Fortaleza Obsidiana • Niebla Esmeralda • Alianza — La Temporada 2 continúa mientras Friedrich y Mara marchan hacia la fortaleza donde nació la nueva mutación.'
+          }
+        },
+        {
+          num: 3,
+          roman: 'III',
+          duration: 'TBA',
+          arc: 'outbreak',
+          stage: 'development',
+          progress: 10,
+          releaseDate: { en: 'COMING SOON', pt: 'EM BREVE', es: 'PRÓXIMAMENTE' },
+          shortDate: { en: 'TBA', pt: 'EM BREVE', es: 'PRONTO' },
+          youtubeId: '',
+          thumb: './assets/episodes/s2_ep03_death_plague.webp',
+          title: {
+            en: 'Chapter Three: The Shattered Abbey',
+            pt: 'Capítulo III: A Abadia em Ruínas',
+            es: 'Capítulo III: La Abadía en Ruinas'
+          },
+          synopsis: {
+            en: 'Flooded Ruins • Colossal Horror • The Cure — Beneath collapsed cathedral arches, an ancient plague abomination awakens to claim the last vial of hope.',
+            pt: 'Ruínas Inundadas • Horror Colossal • A Cura — Sob os arcos destruídos da catedral, uma abominação ancestral da praga desperta para tomar o último frasco de esperança.',
+            es: 'Ruinas Inundadas • Horror Colosal • La Cura — Bajo los arcos caídos de la catedral, una abominación ancestral despierta para reclamar el último frasco de esperanza.'
+          }
+        }
+      ];
+
+      // ============================================================
       // 2. OFFICIAL CAST, COMPANIONS & BESTIARY DOSSIER (14 ENTRIES)
       //    Matches SITE_DOSSIE/fotos_personagens/ 01 -> 14
       // ============================================================
@@ -2462,7 +2514,7 @@
           season_tab_1: 'SEASON 1',
           season_tab_map: 'JOURNEY MAP',
           season_tab_2: 'SEASON 2',
-          season_coming_soon: 'COMING SOON',
+          season_coming_soon: 'IN PRODUCTION',
           map_eyebrow: '🗺️ 14TH-CENTURY EUROPE • INTERACTIVE CHRONICLE ROUTE',
           map_title: 'PLAGUE JOURNEY MAP',
           map_hint: 'Hover or click any location icon on the map to pin the episode card, premiere date & YouTube button.',
@@ -2478,9 +2530,9 @@
           map_swipe_hint: '← SWIPE MAP TO EXPLORE • TAP ANY PIN →',
           s1_banner_status: 'EP. 01–08 LIVE NOW (DEC 11–22) • EP. 09–12 SCHEDULED (DEC 25 – FEB 2)',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • DEC 11, 2026 – FEB 2, 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
-          s2_badge: 'IN PRE-PRODUCTION • COMING SOON',
+          s2_badge: 'IN PRODUCTION • NEW CHAPTERS IN PROGRESS',
           s2_title: 'DEATH PLAGUE CHRONICLES — SEASON 2',
-          s2_desc: 'After Chapter Twelve ends on a knife-edge across the frozen lake, Season 2 points directly toward the convergence of Friedrich & Rufus with Mara & Snow — exclusively on YouTube.',
+          s2_desc: 'More Season 2 chapters are currently being written and produced — subscribe on @BloodChronicles for official release dates and trailers.',
           s2_cta: 'SUBSCRIBE FOR SEASON 2 UPDATES ↗',
           char_eyebrow: '✦ OFFICIAL CAST, COMPANIONS & BESTIARY CODEX • 14 ENTRIES',
           char_title: 'CHARACTERS & BESTIARY',
@@ -2565,7 +2617,7 @@
           season_tab_1: 'TEMPORADA 1',
           season_tab_map: 'MAPA DA JORNADA',
           season_tab_2: 'TEMPORADA 2',
-          season_coming_soon: 'EM BREVE',
+          season_coming_soon: 'EM PRODUÇÃO',
           map_eyebrow: '🗺️ EUROPA DO SÉCULO XIV • ROTA INTERATIVA DA SAGA',
           map_title: 'MAPA DA JORNADA DA PRAGA',
           map_hint: 'Passe o mouse ou clique em qualquer local no mapa para fixar o episódio, a data de estreia e o botão do YouTube.',
@@ -2581,9 +2633,9 @@
           map_swipe_hint: '← ARRASTE O MAPA • TOQUE EM QUALQUER PINO →',
           s1_banner_status: 'EP. 01–08 NO AR (11–22 DEZ) • EP. 09–12 PROGRAMADOS (25 DEZ – 2 FEV)',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • 11 DEZ 2026 – 2 FEV 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
-          s2_badge: 'EM PRÉ-PRODUÇÃO • EM BREVE',
+          s2_badge: 'EM PRODUÇÃO • NOVOS CAPÍTULOS A CAMINHO',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
-          s2_desc: 'Após o Capítulo XII terminar no limite sobre o lago congelado, a Temporada 2 aponta diretamente para o encontro de Friedrich e Rufus com Mara e Snow — exclusivamente no YouTube.',
+          s2_desc: 'Mais capítulos da Temporada 2 estão sendo roteirizados e produzidos — inscreva-se no @BloodChronicles para estreias e trailers oficiais.',
           s2_cta: 'INSCREVA-SE PARA NOVIDADES DA TEMPORADA 2 ↗',
           char_eyebrow: '✦ CÓDICE OFICIAL DE ELENCO, COMPANHEIROS E BESTIÁRIO • 14 FICHAS',
           char_title: 'PERSONAGENS & BESTIÁRIO',
@@ -2668,7 +2720,7 @@
           season_tab_1: 'TEMPORADA 1',
           season_tab_map: 'MAPA DEL VIAJE',
           season_tab_2: 'TEMPORADA 2',
-          season_coming_soon: 'PRÓXIMAMENTE',
+          season_coming_soon: 'EN PRODUCCIÓN',
           map_eyebrow: '🗺️ EUROPA DEL SIGLO XIV • RUTA INTERACTIVA DE LA SAGA',
           map_title: 'MAPA DEL VIAJE DE LA PESTE',
           map_hint: 'Pasa el cursor o haz clic en cualquier ubicación del mapa para fijar el episodio, su fecha de estreno y el botón de YouTube.',
@@ -2684,9 +2736,9 @@
           map_swipe_hint: '← DESLIZA EL MAPA • TOCA CUALQUIER PIN →',
           s1_banner_status: 'EP. 01–08 EN VIVO (11–22 DIC) • EP. 09–12 PROGRAMADOS (25 DIC – 2 FEB)',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • 11 DIC 2026 – 2 FEB 2027 • FRIEDRICH (I–X) Y MARA (XI–XII)',
-          s2_badge: 'EN PRE-PRODUCCIÓN • PRÓXIMAMENTE',
+          s2_badge: 'EN PRODUCCIÓN • NUEVOS CAPÍTULOS EN CAMINO',
           s2_title: 'DEATH PLAGUE CHRONICLES — TEMPORADA 2',
-          s2_desc: 'Tras el final de la Temporada 1 sobre el lago helado, la Temporada 2 apunta directamente al encuentro de Friedrich y Rufus con Mara y Snow — exclusivamente en YouTube.',
+          s2_desc: 'Más capítulos de la Temporada 2 están en escritura y producción — suscríbete en @BloodChronicles para fechas de estreno y tráilers oficiales.',
           s2_cta: 'SUSCRÍBETE PARA LA TEMPORADA 2 ↗',
           char_eyebrow: '✦ CÓDICE OFICIAL DE ELENCO, COMPAÑEROS Y BESTIARIO • 14 FICHAS',
           char_title: 'PERSONAJES Y BESTIARIO',
@@ -3520,6 +3572,92 @@
             </div>
           `;
         }).join('');
+
+        // Season 2 Codex Cards (same layout & mobile behavior as Season 1)
+        const s2Grid = document.getElementById('season2-episodes-grid');
+        if (s2Grid && typeof SEASON2_EPISODES !== 'undefined') {
+          const s2TagPrefix = currentLang === 'pt' ? 'TEMP. 2 • CAP.' : currentLang === 'es' ? 'TEMP. 2 • CAP.' : 'S2 • CHAPTER';
+          const s2InProdLabel = currentLang === 'pt' ? '⚙ EM PRODUÇÃO' : currentLang === 'es' ? '⚙ EN PRODUCCIÓN' : '⚙ IN PRODUCTION';
+          const s2InDevLabel = currentLang === 'pt' ? '✦ EM DESENVOLVIMENTO' : currentLang === 'es' ? '✦ EN DESARROLLO' : '✦ IN DEVELOPMENT';
+          const s2SubBadge = currentLang === 'pt' ? 'TEMPORADA 2 • EM BREVE' : currentLang === 'es' ? 'TEMPORADA 2 • PRÓXIMAMENTE' : 'SEASON 2 • COMING SOON';
+          const s2SoonCta = currentLang === 'pt' ? 'EM BREVE NO YOUTUBE ↗' : currentLang === 'es' ? 'PRÓXIMAMENTE EN YOUTUBE ↗' : 'COMING SOON ON YOUTUBE ↗';
+          s2Grid.innerHTML = SEASON2_EPISODES.map((ep) => {
+            const hasYt = Boolean(ep.youtubeId && ep.youtubeId.trim());
+            const isNorth = ep.arc === 'north';
+            const href = hasYt ? `https://youtu.be/${ep.youtubeId}` : YT_SUB_URL;
+            const titleText = loc(ep.title);
+            const cleanTitle = titleText.replace(':', ' —');
+            const rawSyn = loc(ep.synopsis);
+            const synParts = rawSyn.split(' — ');
+            const synHtml = synParts.length === 2
+              ? `<span class="font-semibold ${isNorth ? 'text-sky-200' : 'text-[#f6e8c8]'}">${synParts[0]}</span> <span class="text-white/45">—</span> ${synParts[1]}`
+              : rawSyn;
+            const pct = hasYt ? 100 : Math.max(0, Math.min(100, Number(ep.progress) || 0));
+            const isActiveProd = ep.stage === 'production';
+            const chapterBadgeClass = hasYt
+              ? 'bg-amber-600 text-white'
+              : isNorth
+                ? 'bg-sky-600 text-white'
+                : 'bg-[var(--t-accent)] text-white';
+            const statusPillClass = hasYt
+              ? 'bg-emerald-400 text-[#04120c]'
+              : (isActiveProd
+                ? 'border border-amber-400/70 bg-amber-950/90 text-amber-200'
+                : 'border border-sky-400/55 bg-sky-950/65 text-sky-200');
+            const schedulePillClass = hasYt
+              ? 'border-amber-400/60 bg-amber-950/65 text-amber-200'
+              : isNorth
+                ? 'border-sky-400/55 bg-sky-950/65 text-sky-200'
+                : 'border-emerald-400/50 bg-emerald-950/65 text-emerald-200';
+            const thumbBadgeClass = hasYt
+              ? 'bg-emerald-400 text-[#04120c]'
+              : 'bg-black/85 border border-amber-400/55 text-amber-200';
+            const barGradient = hasYt
+              ? 'from-amber-400 via-yellow-300 to-emerald-400'
+              : isNorth
+                ? 'from-sky-400 via-cyan-300 to-amber-300'
+                : 'from-amber-500 via-amber-300 to-emerald-400';
+            const statusLabel = hasYt ? premiereTodayLabel : (isActiveProd ? s2InProdLabel : s2InDevLabel);
+            const subBadgeLabel = hasYt ? `${releasedPrefix} • ${loc(ep.releaseDate)}` : s2SubBadge;
+            const ctaLabel = hasYt ? premiereCta : s2SoonCta;
+            const thumbCornerText = hasYt ? `● ${loc(ep.shortDate)}` : (isActiveProd ? s2InProdLabel : comingSoonShort);
+            const mobileRightAction = hasYt
+              ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${premiereCta} — ${titleText}" title="${premiereCta}">${YT_SQ_PLAY_SVG}</a>`
+              : `<span class="mobile-soon-badge">${comingSoonShort}</span>`;
+            return `
+              <div class="dp-ep-wrap ${isNorth ? 'dp-ep-wrap-north' : ''}">
+                <div class="dp-ep-row ${isNorth ? 'dp-ep-row-north' : ''} group rounded-xl overflow-hidden flex flex-col sm:flex-row sm:items-center transition">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="DEATH PLAGUE S2: ${cleanTitle}"></a>
+                  <div class="relative w-full sm:w-80 md:w-[356px] aspect-video shrink-0 sm:self-center overflow-hidden bg-black sm:border-r-2 ${isNorth ? 'border-sky-300/35' : 'border-[var(--t-brass)]/35'}">
+                    <img src="${ep.thumb}" alt="${titleText}" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                    <span class="font-mono-hud absolute bottom-2 left-2 rounded px-2 py-0.5 text-[10px] font-black uppercase shadow ${thumbBadgeClass}">${thumbCornerText}</span>
+                    <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-white shadow">${ep.duration}</span>
+                  </div>
+                  <div class="flex-1 p-4 sm:px-6 sm:py-5 flex flex-col justify-center gap-2.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 font-mono-hud">
+                      <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${chapterBadgeClass}">${s2TagPrefix} ${ep.num}</span>
+                      <span class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusPillClass}">${statusLabel}</span>
+                      <span class="rounded border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${schedulePillClass}">${subBadgeLabel}</span>
+                    </div>
+                    <h3 class="font-gothic text-lg sm:text-xl font-black text-[#faf6ec] leading-snug tracking-wide group-hover:text-[var(--t-accent-soft)] transition">DEATH PLAGUE S2: ${cleanTitle}</h3>
+                    <p class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">${synHtml}</p>
+                    <div class="flex items-center gap-2.5 sm:gap-3 pt-1">
+                      <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-md">
+                        <div class="h-full rounded-full bg-gradient-to-r ${barGradient}" style="width:${pct}%"></div>
+                      </div>
+                      <span class="font-mono-hud text-[10px] font-bold uppercase ${hasYt ? 'text-emerald-300' : 'text-amber-200'}">${pct}%</span>
+                      <span class="ep-desktop-cta ${hasYt ? 'bg-[#ff0033] text-white border border-[#ff4d6d]/60' : 'bg-[#ff0033]/20 hover:bg-[#ff0033] text-white border border-[#ff0033]/65'} font-mono-hud ml-auto hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider shrink-0 transition">
+                        ${YT_ICON_SVG}
+                        <span>${ctaLabel}</span>
+                      </span>
+                      ${mobileRightAction}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
 
         // Characters, Companions & Bestiary (14 Entries)
         renderCharacters();
