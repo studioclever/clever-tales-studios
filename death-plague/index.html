@@ -1704,68 +1704,118 @@
           <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">PLAGUE JOURNEY MAP</h2>
           <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#d4e2da]">Click any episode icon on the map to explore its location, keywords &amp; direct YouTube link.</p>
         </div>
-        <div class="map-desktop-toolbar flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+        <div id="dp-map-s1-toolbar" class="map-desktop-toolbar flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
           <button type="button" id="btn-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
           <button type="button" id="btn-map-tour" class="btn-primary-accent rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
           <button type="button" id="btn-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
         </div>
       </div>
 
-      <!-- Mobile (<768px): Compact Fullscreen Map Launcher Banner -->
-      <div class="map-mobile-banner">
-        <img src="./assets/dp_plague_map.webp" alt="" class="map-mobile-banner-bg" aria-hidden="true" />
-        <div class="relative z-10 flex items-center justify-between gap-3">
-          <div class="min-w-0 space-y-0.5">
-            <div data-i18n="map_mob_kicker" class="font-mono-hud text-[10px] font-black uppercase tracking-wider text-[var(--t-brass)]">🗺️ INTERACTIVE 14TH-C. MAP</div>
-            <div data-i18n="map_mob_sub" class="text-xs text-emerald-100/90 leading-snug">Explore the full map in fullscreen or follow the RPG quest trail below.</div>
-          </div>
-          <button type="button" id="btn-open-fs-map" class="btn-primary-accent font-mono-hud shrink-0 rounded-lg px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider cursor-pointer">
-            <span data-i18n="map_open_fs">⛶ FULL MAP</span>
-          </button>
-        </div>
+      <!-- Map Season Sub-Navigation Bar: Season 1 (12) › Season 2 (In Production) -->
+      <div id="death-map-subtabs" role="tablist" aria-label="Plague Journey Map Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
+        <button type="button" role="tab" aria-selected="true" data-map-season="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="dp-cross">✝</span>
+          <span data-i18n="season_tab_1">SEASON 1</span>
+          <span class="rounded border border-emerald-400/45 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-200">12</span>
+        </button>
+        <span aria-hidden="true" class="hidden sm:inline text-amber-300/45 font-bold select-none">›</span>
+        <button type="button" role="tab" aria-selected="false" data-map-season="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
+          <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+          <span data-i18n="season_tab_2">SEASON 2</span>
+          <span class="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="season_coming_soon">IN PRODUCTION</span>
+        </button>
       </div>
 
-      <!-- Grand Widescreen Cartography War-Table (Desktop inline • Mobile Fullscreen Modal) -->
-      <div id="dp-map-modal-wrap" class="map-stage-modal-wrap hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
-        <!-- Mobile Fullscreen Modal Top Bar -->
-        <div class="map-fs-header flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-500/30 bg-[#081012]">
-          <div class="min-w-0">
-            <div data-i18n="map_title" class="font-display-gothic text-sm font-black uppercase text-emerald-50 truncate">PLAGUE JOURNEY MAP</div>
-            <div data-i18n="map_swipe_hint" class="font-mono-hud text-[9px] uppercase tracking-wider text-[var(--t-brass)]">← SWIPE MAP TO EXPLORE • TAP ANY PIN →</div>
-          </div>
-          <button type="button" id="btn-close-fs-map" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">✕ CLOSE</button>
-        </div>
-
-        <div class="hidden md:flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">● 01 • LIVE NOW</span>
-            <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
-            <span data-i18n="map_leg_north" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 11–12 • MARA &amp; SNOW (THE NORTH)</span>
-          </div>
-          <span class="hidden md:inline text-[var(--t-brass)]/80 tracking-widest uppercase">✝ 1346 • 1352 • 1361 ✝</span>
-        </div>
-
-        <!-- Full-Width 16:9 Interactive Cartography Stage (Pannable in Mobile Fullscreen) -->
-        <div id="dp-map-fs-scroller" class="map-fs-scroller">
-          <div id="plague-map-stage" class="dp-map-stage">
-            <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
-            <div class="dp-map-vignette" aria-hidden="true"></div>
-            <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
-            <!-- Pinned Episode HUD Card inside Top-Left Ocean Quadrant (Desktop & Tablet) -->
-            <div id="plague-map-overlay-card" class="hidden md:block"></div>
+      <!-- MAP SUB-PANEL 1: SEASON 1 INTERACTIVE MAP -->
+      <div id="dp-map-panel-season1" class="space-y-5">
+        <!-- Mobile (<768px): Compact Fullscreen Map Launcher Banner -->
+        <div class="map-mobile-banner">
+          <img src="./assets/dp_plague_map.webp" alt="" class="map-mobile-banner-bg" aria-hidden="true" />
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+              <div data-i18n="map_mob_kicker" class="font-mono-hud text-[10px] font-black uppercase tracking-wider text-[var(--t-brass)]">🗺️ INTERACTIVE 14TH-C. MAP</div>
+              <div data-i18n="map_mob_sub" class="text-xs text-emerald-100/90 leading-snug">Explore the full map in fullscreen or follow the RPG quest trail below.</div>
+            </div>
+            <button type="button" id="btn-open-fs-map" class="btn-primary-accent font-mono-hud shrink-0 rounded-lg px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider cursor-pointer">
+              <span data-i18n="map_open_fs">⛶ FULL MAP</span>
+            </button>
           </div>
         </div>
 
-        <!-- Mobile Fullscreen Modal Bottom Episode + Threat Dock -->
-        <div id="plague-map-detail" class="map-fs-bottom-sheet border-t border-amber-500/35 bg-[#070f11] p-3"></div>
+        <!-- Grand Widescreen Cartography War-Table (Desktop inline • Mobile Fullscreen Modal) -->
+        <div id="dp-map-modal-wrap" class="map-stage-modal-wrap hud-panel rounded-xl p-3 sm:p-4 space-y-3.5">
+          <!-- Mobile Fullscreen Modal Top Bar -->
+          <div class="map-fs-header flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-500/30 bg-[#081012]">
+            <div class="min-w-0">
+              <div data-i18n="map_title" class="font-display-gothic text-sm font-black uppercase text-emerald-50 truncate">PLAGUE JOURNEY MAP</div>
+              <div data-i18n="map_swipe_hint" class="font-mono-hud text-[9px] uppercase tracking-wider text-[var(--t-brass)]">← SWIPE MAP TO EXPLORE • TAP ANY PIN →</div>
+            </div>
+            <button type="button" id="btn-close-fs-map" data-i18n="modal_close" class="hud-btn-steel font-mono-hud text-[11px] font-bold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">✕ CLOSE</button>
+          </div>
 
-        <!-- Quick Episode Icon Strip (Desktop) -->
-        <div id="plague-map-strip" class="hidden md:flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+          <div class="hidden md:flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="map_leg_premiere" class="inline-flex items-center gap-1.5 rounded border border-amber-400/50 bg-amber-950/60 px-2.5 py-0.5 text-amber-200">● 01 • LIVE NOW</span>
+              <span data-i18n="map_leg_outbreak" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/50 bg-emerald-950/60 px-2.5 py-0.5 text-emerald-200">✝ 02–10 • FRIEDRICH &amp; RUFUS</span>
+              <span data-i18n="map_leg_north" class="inline-flex items-center gap-1.5 rounded border border-sky-400/50 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">❄️ 11–12 • MARA &amp; SNOW (THE NORTH)</span>
+            </div>
+            <span class="hidden md:inline text-[var(--t-brass)]/80 tracking-widest uppercase">✝ 1346 • 1352 • 1361 ✝</span>
+          </div>
+
+          <!-- Full-Width 16:9 Interactive Cartography Stage (Pannable in Mobile Fullscreen) -->
+          <div id="dp-map-fs-scroller" class="map-fs-scroller">
+            <div id="plague-map-stage" class="dp-map-stage">
+              <img src="./assets/dp_plague_map.webp" alt="Interactive 14th-Century Plague Journey Map" class="dp-map-img" loading="lazy" decoding="async" />
+              <div class="dp-map-vignette" aria-hidden="true"></div>
+              <svg id="plague-map-svg" class="dp-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="plague-map-pins" class="absolute inset-0 z-10"></div>
+              <!-- Pinned Episode HUD Card inside Top-Left Ocean Quadrant (Desktop & Tablet) -->
+              <div id="plague-map-overlay-card" class="hidden md:block"></div>
+            </div>
+          </div>
+
+          <!-- Mobile Fullscreen Modal Bottom Episode + Threat Dock -->
+          <div id="plague-map-detail" class="map-fs-bottom-sheet border-t border-amber-500/35 bg-[#070f11] p-3"></div>
+
+          <!-- Quick Episode Icon Strip (Desktop) -->
+          <div id="plague-map-strip" class="hidden md:flex lg:grid lg:grid-cols-12 items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
+        </div>
+
+        <!-- Mobile (<768px): Vertical RPG Quest Trail -->
+        <div id="dp-mobile-rpg-trail" class="rpg-quest-trail"></div>
       </div>
 
-      <!-- Mobile (<768px): Vertical RPG Quest Trail -->
-      <div id="dp-mobile-rpg-trail" class="rpg-quest-trail"></div>
+      <!-- MAP SUB-PANEL 2: SEASON 2 MAP (IN PRODUCTION) -->
+      <div id="dp-map-panel-season2" class="hidden space-y-5">
+        <div class="hud-panel relative rounded-xl overflow-hidden border border-amber-500/35">
+          <span class="dp-bolt dp-bolt-tl" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-tr" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-bl" aria-hidden="true"></span>
+          <span class="dp-bolt dp-bolt-br" aria-hidden="true"></span>
+          <div class="relative flex items-center justify-center p-6 sm:p-10 text-center overflow-hidden" style="min-height: 400px;">
+            <img src="./assets/episodes/s2_ep01_death_plague.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center" style="opacity: 0.28;" />
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(6, 12, 14, 0.96), rgba(7, 15, 17, 0.80), rgba(6, 12, 14, 0.92));" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+              <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/55 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-200">
+                <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
+                <span data-i18n="map_s2_badge">🗺️ SEASON 2 • CARTOGRAPHY IN PRODUCTION</span>
+              </span>
+              <h3 data-i18n="map_s2_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">PLAGUE JOURNEY MAP — SEASON 2</h3>
+              <p data-i18n="map_s2_desc" class="font-chronicle text-base sm:text-lg text-[#dfe9e2] leading-relaxed">
+                The interactive Season 2 route map is being charted as new chapters enter production — tracking Friedrich, Rufus, Mara &amp; Snow beyond the frozen lake.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button type="button" id="btn-map-s2-open-episodes" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer">
+                  <span data-i18n="map_s2_btn_chapters">VIEW SEASON 2 CHAPTERS →</span>
+                </button>
+                <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-steel border-amber-400/45 font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
+                  <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: CHARACTERS, COMPANIONS & BESTIARY (14 ENTRIES) ==================== -->
@@ -2528,6 +2578,10 @@
           map_mob_sub: 'Follow the RPG quest trail below or open the full map in fullscreen.',
           map_open_fs: '⛶ FULL MAP',
           map_swipe_hint: '← SWIPE MAP TO EXPLORE • TAP ANY PIN →',
+          map_s2_badge: '🗺️ SEASON 2 • CARTOGRAPHY IN PRODUCTION',
+          map_s2_title: 'PLAGUE JOURNEY MAP — SEASON 2',
+          map_s2_desc: 'The interactive Season 2 route map is being charted as new chapters enter production — tracking Friedrich, Rufus, Mara & Snow beyond the frozen lake.',
+          map_s2_btn_chapters: 'VIEW SEASON 2 CHAPTERS →',
           s1_banner_status: 'EP. 01–08 LIVE NOW (DEC 11–22) • EP. 09–12 SCHEDULED (DEC 25 – FEB 2)',
           s1_summary_line: '12 OFFICIAL YOUTUBE CHAPTERS • DEC 11, 2026 – FEB 2, 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'IN PRODUCTION • NEW CHAPTERS IN PROGRESS',
@@ -2631,6 +2685,10 @@
           map_mob_sub: 'Siga a trilha RPG abaixo ou abra o mapa completo em tela cheia.',
           map_open_fs: '⛶ ABRIR MAPA',
           map_swipe_hint: '← ARRASTE O MAPA • TOQUE EM QUALQUER PINO →',
+          map_s2_badge: '🗺️ TEMPORADA 2 • CARTOGRAFIA EM PRODUÇÃO',
+          map_s2_title: 'MAPA DA JORNADA — TEMPORADA 2',
+          map_s2_desc: 'O mapa interativo da Temporada 2 está sendo traçado conforme os novos capítulos entram em produção — acompanhando Friedrich, Rufus, Mara e Snow além do lago congelado.',
+          map_s2_btn_chapters: 'VER CAPÍTULOS DA TEMPORADA 2 →',
           s1_banner_status: 'EP. 01–08 NO AR (11–22 DEZ) • EP. 09–12 PROGRAMADOS (25 DEZ – 2 FEV)',
           s1_summary_line: '12 CAPÍTULOS OFICIAIS NO YOUTUBE • 11 DEZ 2026 – 2 FEV 2027 • FRIEDRICH (I–X) & MARA (XI–XII)',
           s2_badge: 'EM PRODUÇÃO • NOVOS CAPÍTULOS A CAMINHO',
@@ -2734,6 +2792,10 @@
           map_mob_sub: 'Sigue la ruta RPG abajo o abre el mapa completo en pantalla completa.',
           map_open_fs: '⛶ ABRIR MAPA',
           map_swipe_hint: '← DESLIZA EL MAPA • TOCA CUALQUIER PIN →',
+          map_s2_badge: '🗺️ TEMPORADA 2 • CARTOGRAFÍA EN PRODUCCIÓN',
+          map_s2_title: 'MAPA DEL VIAJE — TEMPORADA 2',
+          map_s2_desc: 'El mapa interactivo de la Temporada 2 se está trazando a medida que se producen los nuevos capítulos — siguiendo a Friedrich, Rufus, Mara y Snow más allá del lago helado.',
+          map_s2_btn_chapters: 'VER CAPÍTULOS TEMPORADA 2 →',
           s1_banner_status: 'EP. 01–08 EN VIVO (11–22 DIC) • EP. 09–12 PROGRAMADOS (25 DIC – 2 FEB)',
           s1_summary_line: '12 CAPÍTULOS OFICIALES EN YOUTUBE • 11 DIC 2026 – 2 FEB 2027 • FRIEDRICH (I–X) Y MARA (XI–XII)',
           s2_badge: 'EN PRODUCCIÓN • NUEVOS CAPÍTULOS EN CAMINO',
@@ -2931,6 +2993,33 @@
       document.querySelectorAll('#death-season-subtabs [data-season-tab]').forEach(btn => {
         btn.addEventListener('click', () => switchSeasonSubtab(btn.dataset.seasonTab));
       });
+
+      function switchMapSeasonSubtab(s) {
+        if (s !== 'season1' && typeof stopMapTour === 'function') stopMapTour();
+        document.querySelectorAll('#death-map-subtabs [data-map-season]').forEach(b => {
+          const active = b.dataset.mapSeason === s;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        const p1 = document.getElementById('dp-map-panel-season1');
+        const p2 = document.getElementById('dp-map-panel-season2');
+        const tb = document.getElementById('dp-map-s1-toolbar');
+        if (p1) p1.classList.toggle('hidden', s !== 'season1');
+        if (p2) p2.classList.toggle('hidden', s !== 'season2');
+        if (tb) tb.classList.toggle('hidden', s !== 'season1');
+      }
+
+      document.querySelectorAll('#death-map-subtabs [data-map-season]').forEach(btn => {
+        btn.addEventListener('click', () => switchMapSeasonSubtab(btn.dataset.mapSeason));
+      });
+
+      const btnMapS2Chapters = document.getElementById('btn-map-s2-open-episodes');
+      if (btnMapS2Chapters) {
+        btnMapS2Chapters.addEventListener('click', () => {
+          switchTab('episodes');
+          switchSeasonSubtab('season2');
+        });
+      }
 
       const btnHeroOpenMap = document.getElementById('btn-hero-open-map');
       if (btnHeroOpenMap) {
