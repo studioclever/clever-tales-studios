@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clever Tales Studios — Official Cinematic Universes Hub</title>
   <link rel="icon" type="image/webp" href="./bones-and-blood/assets/avatar.webp" />
-  <meta name="description" content="Clever Tales Studios — Where stories of old are reborn in darkness and fire. Enter Chronicles of Bones & Blood and Death Plague Chronicles." />
+  <meta name="description" content="Clever Tales Studios — Where stories of old are reborn in darkness and fire. Enter Echoes of Skynet, Chronicles of Bones & Blood, and Death Plague Chronicles." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Clever Tales Studios — Official Cinematic Universes" />
-  <meta property="og:description" content="Enter Chronicles of Bones & Blood and Death Plague Chronicles." />
+  <meta property="og:description" content="Enter Echoes of Skynet, Chronicles of Bones & Blood, and Death Plague Chronicles." />
   <meta property="og:image" content="https://studioclever.github.io/clever-tales-studios/assets/posters/poster_bones_and_blood.webp?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#06070b" />
@@ -434,15 +434,18 @@
       line-height: 1.5;
     }
 
-    /* 2-Poster Cinema Showcase Grid (Centered) */
+    /* 3-Poster Cinema Showcase Grid */
     .posters-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      max-width: 820px;
-      width: 100%;
-      margin: 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
       align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .posters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 640px) {
@@ -811,9 +814,10 @@
           <div class="header-stats-left">
             <div class="header-stats-label">
               <span class="studio-stats-live-dot" aria-hidden="true"></span>
-              <span data-i18n="total_title">TOTAL ACCESSES (2 UNIVERSES)</span>
+              <span data-i18n="total_title">TOTAL ACCESSES (3 UNIVERSES)</span>
             </div>
             <div class="header-stats-breakdown">
+              <span class="header-stats-mini" title="Echoes of Skynet"><span style="width:6px;height:6px;border-radius:999px;background:#ef233c;display:inline-block;"></span><strong id="sum-skynet">—</strong></span>
               <span class="header-stats-mini" title="Chronicles of Bones &amp; Blood"><span style="width:6px;height:6px;border-radius:999px;background:#d97706;display:inline-block;"></span><strong id="sum-bones">—</strong></span>
               <span class="header-stats-mini" title="Death Plague Chronicles"><span style="width:6px;height:6px;border-radius:999px;background:#10b981;display:inline-block;"></span><strong id="sum-plague">—</strong></span>
             </div>
@@ -847,7 +851,7 @@
       </div>
     </header>
 
-    <!-- Main 2-Poster Universe Selector -->
+    <!-- Main 3-Poster Universe Selector -->
     <main class="hub-main">
       <div class="hub-intro">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;">
@@ -858,11 +862,56 @@
           </span>
         </div>
         <h1 class="hub-title" data-i18n="hub_title">CHOOSE YOUR UNIVERSE</h1>
-        <p class="hub-sub" data-i18n="hub_subtitle">Select a poster below to enter its dedicated world — original dark fantasy &amp; medieval horror sagas created by Clever Tales Studios.</p>
+        <p class="hub-sub" data-i18n="hub_subtitle">Select a poster below to enter its dedicated world — original sci-fi &amp; dark fantasy sagas created by Clever Tales Studios.</p>
       </div>
 
       <section class="posters-grid" aria-label="Clever Tales Studios Universes">
-        <!-- POSTER 1: CHRONICLES OF BONES & BLOOD -->
+        <!-- POSTER 1: ECHOES OF SKYNET -->
+        <a
+          href="https://studioclever.github.io/echoes-of-skynet/"
+          class="poster-card"
+          data-universe="skynet"
+          data-aura="239, 35, 60"
+          data-aura2="56, 189, 248"
+        >
+          <div class="poster-frame">
+            <img
+              src="./assets/posters/poster_echoes_of_skynet.webp"
+              alt="Echoes of Skynet — Official Poster"
+              class="poster-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="poster-vignette"></div>
+            <div class="poster-top-badges">
+              <span class="badge-status badge-live">
+                <span class="pulse-dot"></span>
+                <span data-i18n="status_live">TRAILER LIVE NOW</span>
+              </span>
+              <span class="badge-index">01</span>
+            </div>
+          </div>
+
+          <div class="poster-body">
+            <div class="poster-meta">
+              <div class="poster-genre" data-i18n="card1_genre">SCI-FI • TRAILER LIVE • EPISODES IN PROGRESS</div>
+              <h2 class="poster-name">ECHOES OF SKYNET</h2>
+              <p class="poster-desc" data-i18n="card1_desc">Official Trailer (5:28) live now — 10-film Season 1 in progress, Skynet Temporal War Map, Characters Codex &amp; interactive T-800 Quiz.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="poster-visits">
+                <span class="poster-visits-label"><span class="poster-visits-dot" aria-hidden="true"></span><span data-i18n="visits_label">VISITS</span></span>
+                <span class="poster-visits-num" id="visits-skynet">—</span>
+              </div>
+              <div class="poster-cta">
+                <span data-i18n="card1_cta">ENTER UNIVERSE</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- POSTER 2: CHRONICLES OF BONES & BLOOD -->
         <a
           href="./bones-and-blood/"
           class="poster-card"
@@ -884,7 +933,7 @@
                 <span class="pulse-dot"></span>
                 <span data-i18n="status_bones">LIVE UNIVERSE</span>
               </span>
-              <span class="badge-index">01</span>
+              <span class="badge-index">02</span>
             </div>
           </div>
 
@@ -907,7 +956,7 @@
           </div>
         </a>
 
-        <!-- POSTER 2: DEATH PLAGUE CHRONICLES -->
+        <!-- POSTER 3: DEATH PLAGUE CHRONICLES -->
         <a
           href="./death-plague/"
           class="poster-card"
@@ -929,7 +978,7 @@
                 <span class="badge-dot"></span>
                 <span data-i18n="status_plague">EP. 01–08 LIVE NOW</span>
               </span>
-              <span class="badge-index">02</span>
+              <span class="badge-index">03</span>
             </div>
           </div>
 
@@ -962,6 +1011,7 @@
           <span style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;border:1px solid rgba(251,191,36,0.38);background:rgba(120,53,15,0.25);font-size:10px;font-weight:700;color:#fde68a;" data-i18n="dev_footer">⚙️ Site under active development</span>
         </div>
         <div class="footer-links">
+          <a href="https://www.youtube.com/channel/UCkrctyUi_Yg1xwNfLIIw5yQ" target="_blank" rel="noopener noreferrer">@Echoes_of_Skynet ↗</a>
           <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer">@BloodChronicles ↗</a>
           <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ↗</a>
         </div>
@@ -979,9 +1029,13 @@
           dev_badge: 'SITE UNDER DEVELOPMENT',
           dev_footer: '⚙️ Site under active development',
           hub_title: 'CHOOSE YOUR UNIVERSE',
-          hub_subtitle: 'Select a poster below to enter its dedicated world — original dark fantasy & medieval horror sagas created by Clever Tales Studios.',
+          hub_subtitle: 'Select a poster below to enter its dedicated world — original sci-fi & dark fantasy sagas created by Clever Tales Studios.',
+          status_live: 'TRAILER LIVE NOW',
           status_bones: 'LIVE UNIVERSE',
           status_plague: 'EP. 01–08 LIVE NOW',
+          card1_genre: 'SCI-FI • TRAILER LIVE • EPISODES IN PROGRESS',
+          card1_desc: 'Official Trailer (5:28) live now — 10-film Season 1 in progress, Skynet Temporal War Map, Characters Codex & interactive T-800 Quiz.',
+          card1_cta: 'ENTER UNIVERSE',
           card2_genre: 'DARK FANTASY • 19 FILMS • MAP & CODEX',
           card2_desc: 'King Arthur, Bone Collector, Dracula, Little Red & the Bloodlines — all 19 dark fantasy films & interactive Dark Realm World Map.',
           card2_cta: 'ENTER UNIVERSE',
@@ -989,7 +1043,7 @@
           card3_desc: 'Friedrich, Rufus, Mara & Snow — Season 1 & 2 (24 chapters), 2 interactive 14th-century Maps & 22-entry Cast & Bestiary Codex.',
           card3_cta: 'ENTER UNIVERSE',
           visits_label: 'VISITS',
-          total_title: '2 UNIVERSES • LIVE',
+          total_title: '3 UNIVERSES • LIVE',
           total_caption: 'TOTAL VISITS',
           footer_quote: '"Where stories of old are reborn in darkness and fire"'
         },
@@ -1000,9 +1054,13 @@
           dev_badge: 'SITE EM DESENVOLVIMENTO',
           dev_footer: '⚙️ Site em desenvolvimento contínuo',
           hub_title: 'ESCOLHA SEU UNIVERSO',
-          hub_subtitle: 'Clique em um dos pôsteres abaixo para entrar no universo da série — sagas originais de dark fantasy e terror medieval da Clever Tales Studios.',
+          hub_subtitle: 'Clique em um dos pôsteres abaixo para entrar no universo da série — sagas originais de sci-fi e dark fantasy da Clever Tales Studios.',
+          status_live: 'TRAILER NO AR',
           status_bones: 'UNIVERSO NO AR',
           status_plague: 'EP. 01–08 NO AR',
+          card1_genre: 'SCI-FI • TRAILER NO AR • EPISÓDIOS EM ANDAMENTO',
+          card1_desc: 'Trailer Oficial (5:28) já no ar — Temporada 1 (10 filmes) em andamento, Mapa Temporal da Skynet, Códice de Personagens e Quiz T-800.',
+          card1_cta: 'ENTRAR NO UNIVERSO',
           card2_genre: 'DARK FANTASY • 19 FILMES • MAPA E CÓDICE',
           card2_desc: 'Rei Arthur, Colecionador de Ossos, Drácula, Little Red e Bloodlines — todos os 19 filmes e Mapa Interativo do Mundo Sombrio.',
           card2_cta: 'ENTRAR NO UNIVERSO',
@@ -1010,7 +1068,7 @@
           card3_desc: 'Friedrich, Rufus, Mara e Snow — Temporadas 1 e 2 (24 capítulos), 2 Mapas Interativos e Códice com 22 Personagens & Bestiário.',
           card3_cta: 'ENTRAR NO UNIVERSO',
           visits_label: 'ACESSOS',
-          total_title: '2 UNIVERSOS • AO VIVO',
+          total_title: '3 UNIVERSOS • AO VIVO',
           total_caption: 'TOTAL',
           footer_quote: '"Onde histórias antigas renascem nas trevas e no fogo"'
         },
@@ -1021,9 +1079,13 @@
           dev_badge: 'SITIO EN DESARROLLO',
           dev_footer: '⚙️ Sitio en desarrollo activo',
           hub_title: 'ELIGE TU UNIVERSO',
-          hub_subtitle: 'Haz clic en cualquier póster para entrar en su universo — sagas originales de fantasía oscura y terror medieval de Clever Tales Studios.',
+          hub_subtitle: 'Haz clic en cualquier póster para entrar en su universo — sagas originales de ciencia ficción y fantasía oscura de Clever Tales Studios.',
+          status_live: 'TRÁILER EN VIVO',
           status_bones: 'UNIVERSO ACTIVO',
           status_plague: 'EP. 01–08 EN VIVO',
+          card1_genre: 'SCI-FI • TRÁILER EN VIVO • EPISODIOS EN PROGRESO',
+          card1_desc: 'Tráiler Oficial (5:28) en vivo — Temporada 1 (10 películas) en progreso, Mapa Temporal de Skynet, Códice de Personajes y Quiz T-800.',
+          card1_cta: 'ENTRAR AL UNIVERSO',
           card2_genre: 'FANTASÍA OSCURA • 19 PELÍCULAS • MAPA Y CÓDICE',
           card2_desc: 'Rey Arturo, Coleccionista de Huesos, Drácula y Bloodlines — las 19 películas y el Mapa Interactivo del Mundo Oscuro.',
           card2_cta: 'ENTRAR AL UNIVERSO',
@@ -1031,7 +1093,7 @@
           card3_desc: 'Friedrich, Rufus, Mara y Snow — Temporadas 1 y 2 (24 capítulos), 2 Mapas Interactivos y Códice de 22 Personajes y Bestiario.',
           card3_cta: 'ENTRAR AL UNIVERSO',
           visits_label: 'VISITAS',
-          total_title: '2 UNIVERSOS • EN VIVO',
+          total_title: '3 UNIVERSOS • EN VIVO',
           total_caption: 'TOTAL',
           footer_quote: '"Donde las historias antiguas renacen en oscuridad y fuego"'
         }
@@ -1041,10 +1103,11 @@
       const ECHOES_LANG_KEY = 'echoes_of_skynet_lang_v1';
       const VISITS_CACHE_KEY = 'cts_hub_visits_cache_v1';
       const UNIVERSE_COUNTERS = {
+        skynet: 'echoesofskynet-portal-v1',
         bones: 'clever-tales-bones-blood-v1',
         plague: 'clever-tales-death-plague-v1'
       };
-      const visitCounts = { bones: null, plague: null };
+      const visitCounts = { skynet: null, bones: null, plague: null };
       let currentLang = 'en';
 
       try {
@@ -1064,19 +1127,22 @@
       }
 
       function renderVisitCounters() {
+        const s = visitCounts.skynet;
         const b = visitCounts.bones;
         const p = visitCounts.plague;
         const setTxt = (id, val) => {
           const el = document.getElementById(id);
           if (el) el.textContent = formatCount(val);
         };
+        setTxt('visits-skynet', s);
         setTxt('visits-bones', b);
         setTxt('visits-plague', p);
+        setTxt('sum-skynet', s);
         setTxt('sum-bones', b);
         setTxt('sum-plague', p);
 
-        const hasAny = [b, p].some((v) => typeof v === 'number' && Number.isFinite(v));
-        const total = hasAny ? (Number(b) || 0) + (Number(p) || 0) : null;
+        const hasAny = [s, b, p].some((v) => typeof v === 'number' && Number.isFinite(v));
+        const total = hasAny ? (Number(s) || 0) + (Number(b) || 0) + (Number(p) || 0) : null;
         setTxt('visits-total', total);
       }
 
@@ -1086,6 +1152,7 @@
           if (!raw) return;
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.skynet === 'number') visitCounts.skynet = parsed.skynet;
             if (typeof parsed.bones === 'number') visitCounts.bones = parsed.bones;
             if (typeof parsed.plague === 'number') visitCounts.plague = parsed.plague;
           }
@@ -1114,10 +1181,12 @@
       }
 
       async function syncUniverseVisits() {
-        const [b, p] = await Promise.all([
+        const [s, b, p] = await Promise.all([
+          fetchAbacusVisits(UNIVERSE_COUNTERS.skynet),
           fetchAbacusVisits(UNIVERSE_COUNTERS.bones),
           fetchAbacusVisits(UNIVERSE_COUNTERS.plague)
         ]);
+        if (s !== null) visitCounts.skynet = s;
         if (b !== null) visitCounts.bones = b;
         if (p !== null) visitCounts.plague = p;
         saveCachedVisits();
