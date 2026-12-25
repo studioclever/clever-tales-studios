@@ -1521,10 +1521,6 @@
         <div class="relative z-10 px-6 py-6 sm:px-9 sm:py-8 max-w-3xl space-y-3.5">
           <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">
             <span data-i18n="hero_eyebrow">✦ 14TH-CENTURY EUROPE • YEAR 10 AFTER THE OUTBREAK</span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
-              <span class="lantern-pulse h-1.5 w-1.5 rounded-full bg-amber-300"></span>
-              <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
-            </span>
           </div>
 
           <h1 class="hero-main-title font-display-gothic font-black uppercase tracking-wide plague-title-metal">
@@ -1538,17 +1534,6 @@
           <p data-i18n="hero_desc" class="font-chronicle text-sm sm:text-base leading-relaxed text-[#e6ece6] max-w-2xl">
             Ten years after the Black Death mutated, the last Plague Doctor and his wolfhound hunt a cure across Europe — while a lone knight fights to survive the frozen north.
           </p>
-
-          <!-- Season 1 Runtime & Status Bar -->
-          <div class="space-y-1 max-w-md">
-            <div class="flex items-center justify-between font-mono-hud text-[10px] font-bold">
-              <span data-i18n="prod_label" class="text-emerald-100/85 uppercase">SEASON 1 • EP. 01–09 LIVE NOW • EP. 10–12 SCHEDULED</span>
-              <span data-i18n="prod_pct_label" class="text-[var(--t-brass)]">3H 32M 32S</span>
-            </div>
-            <div class="h-1.5 w-full rounded-full bg-black/60 overflow-hidden border border-amber-500/30">
-              <div class="h-full rounded-full bg-gradient-to-r from-[var(--t-accent-deep)] via-[var(--t-accent-bright)] to-[var(--t-brass)]" style="width:100%"></div>
-            </div>
-          </div>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <button type="button" data-nav-section="episodes" class="hero-cta-btn btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold tracking-wider uppercase cursor-pointer">
@@ -1651,13 +1636,7 @@
       <div class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <p data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ EP. 01–09 LIVE NOW • EP. 10–12 SCHEDULED</p>
-              <a href="https://www.youtube.com/@BloodChronicles" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-50 hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
-            </div>
+            <p data-i18n="ep_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-brass)]">✦ EP. 01–09 LIVE NOW • EP. 10–12 SCHEDULED</p>
             <h2 data-i18n="ep_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide plague-title-metal">DEATH CHRONICLES UNIVERSE</h2>
             <p data-i18n="ep_subtitle" class="font-chronicle text-base sm:text-lg text-[#dfe9e2] max-w-3xl">All 12 interconnected chapters of Season 1 (Dec 11 – Feb 2) plus the 12 upcoming chapters of Season 2 across 3 arcs — exclusively on YouTube.</p>
           </div>
@@ -1671,7 +1650,7 @@
         </div>
       </div>
 
-      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (In Production) -->
+      <!-- Season Sub-Navigation Bar: Season 1 (12 Episodes) › Season 2 (12 Episodes) -->
       <div id="death-season-subtabs" role="tablist" aria-label="Death Plague Chronicles Seasons" class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-[#0d1618]/90 p-2 font-mono-hud text-[11px]">
         <button type="button" role="tab" aria-selected="true" data-season-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-bold uppercase tracking-wider cursor-pointer">
           <span class="dp-cross">✝</span>
@@ -1694,21 +1673,6 @@
       <!-- SUB-PANEL 2: SEASON 2 (CODEX STYLE MATCHING SEASON 1) -->
       <div id="death-panel-season2" class="hidden space-y-4">
         <div id="season2-episodes-grid" class="dp-codex-list space-y-4"></div>
-
-        <div class="hud-panel rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 border border-amber-500/35">
-          <div class="space-y-1 min-w-0">
-            <div class="inline-flex items-center gap-2 font-mono-hud text-[11px] font-bold uppercase tracking-wider text-amber-200">
-              <span class="lantern-pulse h-2 w-2 rounded-full bg-amber-300"></span>
-              <span data-i18n="s2_badge">IN PRODUCTION • NEW CHAPTERS IN PROGRESS</span>
-            </div>
-            <p data-i18n="s2_desc" class="text-xs sm:text-sm text-[#d4e2da] leading-relaxed">
-              More Season 2 chapters are currently being written and produced — subscribe on @BloodChronicles for official release dates and trailers.
-            </p>
-          </div>
-          <a href="https://www.youtube.com/@BloodChronicles?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-primary-accent font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider shrink-0">
-            <span data-i18n="s2_cta">SUBSCRIBE FOR SEASON 2 UPDATES ↗</span>
-          </a>
-        </div>
       </div>
 
     </section>
@@ -1982,7 +1946,6 @@
     <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex flex-wrap items-center justify-center gap-2">
         <span><span class="text-emerald-50 font-bold">🕯️ DEATH PLAGUE CHRONICLES</span> • CLEVER TALES STUDIOS</span>
-        <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="../" class="hover:text-emerald-100 transition" data-i18n="footer_back">← Back to Studios Hub</a>
