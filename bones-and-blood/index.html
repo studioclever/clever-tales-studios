@@ -1654,10 +1654,9 @@
     </section>
 
     <!-- ==================== TAB 3: INTERACTIVE DARK FANTASY WORLD MAP (GRAND WIDESCREEN) ==================== -->
-    <section id="tab-map" data-tab-panel="map" class="tab-panel space-y-5">
+    <section id="tab-map" data-tab-panel="map" class="tab-panel space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1">
-          <div data-i18n="map_eyebrow" class="font-mono-hud text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--t-gold)]">🗺️ 4 DIVIDED REALMS • 19 CHRONICLES ON YOUTUBE</div>
           <h2 data-i18n="map_title" class="font-display-gothic text-2xl sm:text-4xl font-black uppercase tracking-wide gothic-title-metal">DARK REALM WORLD MAP</h2>
           <p data-i18n="map_hint" class="text-xs sm:text-sm text-[#e7dcc7]">Hover or click any location icon on the map to pin the episode card &amp; watch directly on YouTube.</p>
         </div>
@@ -1669,7 +1668,7 @@
       </div>
 
       <!-- Interactive Realm Division Filter Bar (Always visible on Desktop & Mobile!) -->
-      <div id="bb-realm-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud px-0.5">
+      <div id="bb-realm-filters" class="flex flex-wrap items-center gap-2 font-mono-hud px-0.5">
         <div class="bb-realm-pills-row flex flex-wrap items-center gap-1.5">
           <button type="button" data-realm-filter="all" class="bb-realm-pill is-active">
             <span>🗺️</span>
@@ -1692,7 +1691,6 @@
             <span data-i18n="map_filter_legends">LEGENDS &amp; MOVIE (4)</span>
           </button>
         </div>
-        <span class="hidden xl:inline text-[10px] font-bold text-[var(--t-gold)]/85 tracking-widest uppercase" data-i18n="map_conn_note">⚔️ DASHED LINES = CONNECTED SAGAS • SINGLE PINS = STANDALONE</span>
       </div>
 
       <!-- Mobile (<768px): Compact Fullscreen Map Launcher Banner -->
@@ -1710,7 +1708,7 @@
       </div>
 
       <!-- Grand Widescreen Dark Fantasy War-Table (Desktop inline • Mobile Fullscreen Modal) -->
-      <div id="bb-map-modal-wrap" class="map-stage-modal-wrap hud-frame rounded-xl p-3 sm:p-4 space-y-3.5">
+      <div id="bb-map-modal-wrap" class="map-stage-modal-wrap hud-frame rounded-xl p-2.5 sm:p-3 space-y-3">
         <!-- Mobile Fullscreen Modal Top Bar -->
         <div class="map-fs-header flex items-center justify-between gap-2 px-3 py-2.5 border-b border-amber-500/30 bg-[#100a14]">
           <div class="min-w-0">
@@ -1735,9 +1733,6 @@
 
         <!-- Mobile Fullscreen Modal Bottom Episode + Threat Dock -->
         <div id="bb-map-detail" class="map-fs-bottom-sheet border-t border-amber-500/35 bg-[#0e0912] p-3"></div>
-
-        <!-- Quick 19-Chronicle Icon Strip (Desktop) -->
-        <div id="bb-map-strip" class="hidden md:flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[11px] font-bold"></div>
       </div>
 
       <!-- Mobile (<768px): Vertical RPG Quest Trail (Filtered by Realm!) -->
